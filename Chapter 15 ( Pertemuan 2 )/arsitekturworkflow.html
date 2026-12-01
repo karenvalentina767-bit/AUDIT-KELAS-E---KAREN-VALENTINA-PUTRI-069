@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsitektur Workflow Simulasi Auditing II</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 2rem;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .diagram-container {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        svg {
+            display: block;
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="diagram-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 860" width="600" height="860" role="img" aria-labelledby="audit-wf-title audit-wf-desc">
+            <title id="audit-wf-title">Arsitektur Workflow Simulasi Auditing II</title>
+            <desc id="audit-wf-desc">Bagan alur 5 tahap untuk simulasi Outcome-Based Education pada mata kuliah Auditing II, mencakup Inisiasi, Graph Layer, Loop Layer, Harness Shock Layer, dan Penyusunan Laporan.</desc>
+            
+            <!-- Background / Paper -->
+            <rect width="100%" height="100%" fill="#f5f5f5"/>
+            
+            <!-- Definitions for arrow markers -->
+            <defs>
+                <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+                </marker>
+            </defs>
+
+            <!-- Header -->
+            <text x="40" y="40" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">UNIVERSAL_OBE_SIMULATOR</text>
+            <text x="40" y="60" fill="#2d3142" font-size="24" font-weight="400" font-family="'Instrument Serif', serif">Arsitektur Workflow Auditing II</text>
+            
+            <!-- Connectors (Drawn first so they stay behind nodes) -->
+            <line x1="300" y1="176" x2="300" y2="222" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+            <line x1="300" y1="320" x2="300" y2="366" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+            <line x1="300" y1="464" x2="300" y2="510" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+            <line x1="300" y1="608" x2="300" y2="654" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+
+            <!-- ================= NODES ================= -->
+
+            <!-- Node 1: PHASE 0 -->
+            <!-- Masking background -->
+            <rect x="140" y="80" width="320" height="96" rx="6" fill="#f5f5f5"/>
+            <!-- Node styling -->
+            <rect x="140" y="80" width="320" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <!-- Type Tag -->
+            <rect x="148" y="88" width="64" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.4)" stroke-width="0.8"/>
+            <text x="180" y="97" fill="rgba(45,49,66,0.8)" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PHASE 0</text>
+            <!-- Content -->
+            <text x="300" y="116" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Inisiasi &amp; Pilihan Topik</text>
+            <text x="300" y="132" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Input: Pilih 1 dari 7 Siklus Transaksi (RPS)</text>
+            <text x="300" y="148" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Set Skenario Perusahaan / Industri</text>
+
+            <!-- Node 2: BLOK 1 -->
+            <rect x="140" y="224" width="320" height="96" rx="6" fill="#f5f5f5"/>
+            <rect x="140" y="224" width="320" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="148" y="232" width="72" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.4)" stroke-width="0.8"/>
+            <text x="184" y="241" fill="rgba(45,49,66,0.8)" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">BLOK 1 (C4)</text>
+            <text x="300" y="260" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">The Graph Layer</text>
+            <text x="300" y="276" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">In: Shared State JSON, Profil &amp; Data Klien</text>
+            <text x="300" y="292" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Out: Identifikasi RMM &amp; Strategi Audit Awal</text>
+
+            <!-- Node 3: BLOK 2 -->
+            <rect x="140" y="368" width="320" height="96" rx="6" fill="#f5f5f5"/>
+            <rect x="140" y="368" width="320" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="148" y="376" width="72" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.4)" stroke-width="0.8"/>
+            <text x="184" y="385" fill="rgba(45,49,66,0.8)" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">BLOK 2 (C5)</text>
+            <text x="300" y="404" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">The Loop Layer</text>
+            <text x="300" y="420" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Event: Injeksi Salah Saji Melampaui Toleransi</text>
+            <text x="300" y="436" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Out: Revisi Penilaian Risiko &amp; Draf Penyesuaian</text>
+
+            <!-- Node 4: BLOK 3 (ACCENT/FOCAL NODE) -->
+            <rect x="140" y="512" width="320" height="96" rx="6" fill="#f5f5f5"/>
+            <rect x="140" y="512" width="320" height="96" rx="6" fill="rgba(235,108,54,0.05)" stroke="#eb6c36" stroke-width="1.2"/>
+            <rect x="148" y="520" width="72" height="12" rx="2" fill="transparent" stroke="rgba(235,108,54,0.4)" stroke-width="0.8"/>
+            <text x="184" y="529" fill="#eb6c36" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">BLOK 3 (C6)</text>
+            <text x="300" y="548" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">The Harness Shock Layer</text>
+            <text x="300" y="564" fill="#eb6c36" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Event: Krisis &amp; Gangguan Sistemik Terinjeksi</text>
+            <text x="300" y="580" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Out: Prosedur Alternatif Mitigasi &amp; Darurat</text>
+
+            <!-- Node 5: BLOK 4 -->
+            <rect x="140" y="656" width="320" height="96" rx="6" fill="#f5f5f5"/>
+            <rect x="140" y="656" width="320" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="148" y="664" width="64" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.4)" stroke-width="0.8"/>
+            <text x="180" y="673" fill="rgba(45,49,66,0.8)" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">BLOK 4</text>
+            <text x="300" y="692" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Penyusunan Laporan &amp; Evaluasi</text>
+            <text x="300" y="708" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Aktivitas: Final Analytical Proc. &amp; Going Concern</text>
+            <text x="300" y="724" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Out: Laporan Hasil Audit, KKP, &amp; Rubrik OBE</text>
+
+            <!-- ================= LEGEND ================= -->
+            <line x1="30" y1="800" x2="570" y2="800" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+            <text x="30" y="816" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">LEGEND</text>
+            
+            <!-- Legend Item 1 -->
+            <rect x="100" y="808" width="12" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <text x="120" y="818" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Tahapan Normal</text>
+            
+            <!-- Legend Item 2 -->
+            <rect x="220" y="808" width="12" height="12" rx="2" fill="rgba(235,108,54,0.05)" stroke="#eb6c36" stroke-width="1"/>
+            <text x="240" y="818" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Skenario Krisis (Shock)</text>
+            
+            <!-- Legend Item 3 -->
+            <line x1="380" y1="814" x2="400" y2="814" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+            <text x="412" y="818" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Alur Eksekusi Simulasi</text>
+            
+        </svg>
+    </div>
+</body>
+</html>

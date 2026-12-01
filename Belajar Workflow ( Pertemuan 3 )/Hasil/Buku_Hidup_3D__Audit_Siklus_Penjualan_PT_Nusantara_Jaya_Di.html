@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Buku Hidup 3D: Audit Siklus Penjualan & Penagihan — PT Nusantara Jaya Distrindo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter Style Tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      --font-headline: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-label: 'IBM Plex Mono', ui-monospace, monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.125rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 2. Shared Design Foundation Tokens */
+      --positive: #2d5a4a;
+      --warning: #8a5200;
+      --focus: #14213d;
+
+      --display-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.025rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 480ms;
+
+      /* 3. Living Book Extended Semantic Tokens */
+      --desk-bg: #e6decb;
+      --spine-shadow: rgba(20, 33, 61, 0.16);
+      --page-shadow: rgba(20, 33, 61, 0.12);
+      --flap-bg: #f3ecda;
+      --paper-ruled: rgba(176, 141, 87, 0.16);
+      --brass-on-navy: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      --lede-on-navy: color-mix(in srgb, var(--on-primary) 80%, var(--primary));
+      --error-soft: color-mix(in srgb, var(--error) 11%, var(--surface-container-low));
+      --positive-soft: color-mix(in srgb, var(--positive) 11%, var(--surface-container-low));
+      --warning-soft: color-mix(in srgb, var(--warning) 12%, var(--surface-container-low));
+      --navy-soft: color-mix(in srgb, var(--primary) 8%, var(--surface-container-low));
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #10172a;
+      --surface-container-low: #1a2338;
+      --surface-container: #222d46;
+      --surface-container-high: #2b3856;
+      --on-surface: #ece6d8;
+      --on-surface-variant: #b3b9c7;
+      --outline: #c9ad7a;
+      --outline-variant: #394664;
+      --primary: #c2cbe0;
+      --on-primary: #10172a;
+      --primary-container: #273554;
+      --on-primary-container: #ece6d8;
+      --secondary: #8fb3a3;
+      --tertiary: #c9ad7a;
+      --error: #e57373;
+      --on-error: #10172a;
+      --positive: #8fb3a3;
+      --warning: #e2b05a;
+      --focus: #c9ad7a;
+      --data-1: #c2cbe0;
+      --data-2: #c9ad7a;
+      --data-3: #8fb3a3;
+      --data-4: #8ca8d4;
+      --data-context: #475575;
+      --desk-bg: #090e1a;
+      --spine-shadow: rgba(0, 0, 0, 0.45);
+      --page-shadow: rgba(0, 0, 0, 0.35);
+      --flap-bg: #1e2942;
+      --paper-ruled: rgba(201, 173, 122, 0.14);
+      --brass-on-navy: var(--outline);
+      --lede-on-navy: var(--on-surface-variant);
+      --error-soft: color-mix(in srgb, var(--error) 16%, var(--surface-container-low));
+      --positive-soft: color-mix(in srgb, var(--positive) 16%, var(--surface-container-low));
+      --warning-soft: color-mix(in srgb, var(--warning) 16%, var(--surface-container-low));
+      --navy-soft: color-mix(in srgb, var(--primary) 12%, var(--surface-container-low));
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      color: var(--on-surface);
+      background-color: var(--desk-bg);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Institutional Charter Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+    }
+
+    [data-theme="dark"] .title-band {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .title-band-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-on-navy);
+      margin-bottom: var(--space-xs);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: inherit;
+    }
+
+    .title-band .lede {
+      font-size: var(--body-size);
+      color: var(--lede-on-navy);
+      margin: var(--space-xs) 0 0;
+      max-width: 68ch;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn-toolbar {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    [data-theme="dark"] .btn-toolbar {
+      color: var(--on-surface);
+    }
+
+    .btn-toolbar:hover {
+      background: color-mix(in srgb, var(--outline) 22%, transparent);
+    }
+
+    .btn-toolbar[aria-pressed="true"] {
+      background: var(--outline);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .btn-toolbar[aria-pressed="true"] {
+      color: var(--on-primary);
+    }
+
+    /* Main Workspace Container */
+    .workspace {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    }
+
+    /* Chapter Ribbon / Ledger Tabs */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      border-bottom: var(--brass-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .chapter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      flex: 1 1 auto;
+    }
+
+    .chapter-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-tab:hover {
+      background: var(--surface-container);
+    }
+
+    .chapter-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      border-top: 2px solid var(--outline);
+    }
+
+    .tab-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .tab-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .tab-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      border: 1px solid currentColor;
+      opacity: 0.75;
+    }
+
+    .chapter-tab.is-completed .tab-status {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+      opacity: 1;
+    }
+
+    .chapter-stepper {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .btn-primary:disabled, .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Living Book Two-Page Physical Spread */
+    .book-stage {
+      perspective: 2000px;
+      position: relative;
+    }
+
+    .book-cover-rim {
+      background: var(--primary);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline);
+      box-shadow: 0 22px 44px var(--page-shadow), 0 6px 14px var(--spine-shadow);
+    }
+
+    [data-theme="dark"] .book-cover-rim {
+      background: var(--surface-container);
+    }
+
+    .book-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      background: var(--background);
+      border: var(--hairline);
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .book-spread * {
+      min-width: 0;
+    }
+
+    .book-spread.is-turning {
+      transform: rotateY(-6deg) scale(0.992);
+      opacity: 0.72;
+    }
+
+    /* Central Book Spine Gutter */
+    .book-spread::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 47.2%;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        var(--spine-shadow) 45%,
+        var(--outline-variant) 50%,
+        var(--spine-shadow) 55%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .book-page {
+      padding: var(--space-xl) var(--space-xl) var(--space-lg);
+      background-color: var(--background);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        var(--paper-ruled) 32px
+      );
+      position: relative;
+    }
+
+    .book-page-left {
+      border-right: var(--hairline);
+      padding-right: calc(var(--space-xl) + 0.5rem);
+    }
+
+    .book-page-right {
+      padding-left: calc(var(--space-xl) + 0.5rem);
+      background-color: var(--surface-container-low);
+      background-image: radial-gradient(var(--paper-ruled) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Teacher Mode */
+    body.teacher-mode .book-spread {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.teacher-mode .book-spread::after {
+      display: none;
+    }
+
+    body.teacher-mode .book-page-left {
+      display: none;
+    }
+
+    body.teacher-mode .book-page-right {
+      padding: var(--space-xl);
+    }
+
+    .teacher-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    body.teacher-mode .teacher-banner {
+      display: flex;
+    }
+
+    /* Left Page Typography & Structure */
+    .page-folio {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--brass-rule);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .chapter-heading {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .chapter-subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: var(--space-md) 0 var(--space-xs);
+    }
+
+    .narrative-prose p {
+      margin: 0 0 var(--space-md);
+      max-width: 62ch;
+      color: var(--on-surface);
+    }
+
+    /* Formula & Rule Card */
+    .formula-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    .formula-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .formula-math {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+    }
+
+    /* Margin Sticky Annotation */
+    .auditor-note {
+      background: var(--surface-container);
+      border-left: 4px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-md) 0;
+      font-size: 0.9rem;
+    }
+
+    .auditor-note-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Predict then Reveal (Tebak lalu Singkap) 3D Paper Flap */
+    .predict-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-top: 3px solid var(--primary);
+      padding: var(--space-md);
+      margin-top: var(--space-lg);
+      perspective: 1000px;
+    }
+
+    .predict-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .predict-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px var(--space-sm);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+    }
+
+    .predict-question {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .predict-options {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .predict-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .predict-option:hover {
+      background: var(--surface-container);
+    }
+
+    .predict-option.is-selected {
+      background: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+      font-weight: 600;
+    }
+
+    .flap-wrapper {
+      position: relative;
+      transform-style: preserve-3d;
+      margin-top: var(--space-sm);
+    }
+
+    .flap-cover {
+      background: var(--flap-bg);
+      border: 1px dashed var(--outline);
+      padding: var(--space-md);
+      text-align: center;
+      transform-origin: top center;
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .flap-cover.is-lifted {
+      display: none;
+    }
+
+    .flap-reveal {
+      display: none;
+      padding: var(--space-md);
+      border-top: var(--brass-rule);
+      animation: liftReveal var(--dur-short) var(--ease-out);
+    }
+
+    .flap-reveal.is-visible {
+      display: block;
+    }
+
+    .flap-reveal.is-correct {
+      background: var(--positive-soft);
+      border-left: 4px solid var(--positive);
+    }
+
+    .flap-reveal.is-misconception {
+      background: var(--warning-soft);
+      border-left: 4px solid var(--warning);
+    }
+
+    @keyframes liftReveal {
+      from { opacity: 0; transform: translateY(-6px) rotateX(-8deg); }
+      to { opacity: 1; transform: translateY(0) rotateX(0); }
+    }
+
+    /* Right Page: Engineering Plate & 3D Pop-Up Stage */
+    .eng-plate {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .eng-plate-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .eng-plate-title {
+      color: var(--primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .eng-plate-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-xs);
+      margin-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .telemetry-readout {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 3D Pop-Up Diorama Stage */
+    .popup-viewport {
+      perspective: 1100px;
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-lg) var(--space-md);
+      overflow: hidden;
+      position: relative;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .popup-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .view-pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .btn-mini {
+      min-height: 36px;
+      padding: 4px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .btn-mini.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .popup-scene-3d {
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+      transform: rotateX(18deg) rotateY(-10deg);
+      margin: var(--space-sm) auto;
+      width: 100%;
+    }
+
+    .popup-scene-3d.view-top {
+      transform: rotateX(48deg) rotateY(0deg);
+    }
+
+    .popup-scene-3d.view-front {
+      transform: rotateX(4deg) rotateY(0deg);
+    }
+
+    .popup-scene-3d.view-iso-right {
+      transform: rotateX(22deg) rotateY(14deg);
+    }
+
+    /* Chapter 1: Cutoff Pop-Up Diorama */
+    .cutoff-floor {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr);
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      padding: var(--space-md);
+      transform-style: preserve-3d;
+      box-shadow: 0 12px 24px var(--page-shadow);
+    }
+
+    .cutoff-zone {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-sm);
+      transform-style: preserve-3d;
+    }
+
+    .cutoff-zone-title {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      border-bottom: var(--hairline);
+      padding-bottom: 4px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .cutoff-gate-wall {
+      background: var(--primary);
+      border: 2px solid var(--outline);
+      transform: translateZ(28px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) 0;
+      box-shadow: 6px 10px 14px var(--spine-shadow);
+    }
+
+    .invoice-crate {
+      background: var(--error-soft);
+      border: 2px solid var(--error);
+      padding: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      cursor: pointer;
+      transform: translateZ(18px);
+      box-shadow: 4px 8px 12px var(--spine-shadow);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      text-align: left;
+      width: 100%;
+    }
+
+    .invoice-crate.is-corrected {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      transform: translateZ(6px);
+    }
+
+    .crate-id {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .crate-meta {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    .crate-amount {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--error);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .invoice-crate.is-corrected .crate-amount {
+      color: var(--positive);
+    }
+
+    /* Key Figures Grid (Charter Brass-Ruled) */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--leaf-underline);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .figure-delta {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: 2px;
+    }
+
+    .figure-delta.is-error { color: var(--error); }
+    .figure-delta.is-positive { color: var(--positive); }
+
+    /* Ledger Table */
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: var(--space-sm);
+    }
+
+    .ledger-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--brass-rule);
+    }
+
+    .ledger-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    .ledger-table td.num, .ledger-table th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ledger-table tr.total-row td {
+      border-top: var(--brass-rule);
+      font-weight: 700;
+      background: var(--surface-container);
+    }
+
+    /* Chapter 2: Exploded 3D Layer Stack & T-Accounts */
+    .exploded-stack {
+      display: grid;
+      gap: var(--space-xs);
+      transform-style: preserve-3d;
+      transition: gap var(--dur-long) var(--ease-out);
+    }
+
+    .exploded-stack.is-exploded {
+      gap: var(--space-md);
+    }
+
+    .layer-slice {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-long) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      box-shadow: 2px 4px 8px var(--spine-shadow);
+    }
+
+    .exploded-stack.is-exploded .layer-slice:nth-child(1) { transform: translateZ(34px); }
+    .exploded-stack.is-exploded .layer-slice:nth-child(2) { transform: translateZ(26px); }
+    .exploded-stack.is-exploded .layer-slice:nth-child(3) { transform: translateZ(18px); }
+    .exploded-stack.is-exploded .layer-slice:nth-child(4) { transform: translateZ(10px); }
+    .exploded-stack.is-exploded .layer-slice:nth-child(5) { transform: translateZ(2px); }
+
+    .layer-slice.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+
+    .stations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .station-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      font-size: 0.78rem;
+    }
+
+    .station-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .t-account-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .t-account {
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.78rem;
+    }
+
+    .t-account.is-highlighted {
+      border-color: var(--primary);
+      box-shadow: inset 0 2px 0 var(--outline);
+      background: var(--primary-container);
+    }
+
+    .t-account-head {
+      text-align: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+    }
+
+    .t-account-sides {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: 44px;
+    }
+
+    .t-debit {
+      border-right: 1px solid var(--on-surface);
+      padding-right: 4px;
+    }
+
+    .t-credit {
+      padding-left: 4px;
+    }
+
+    /* Chapter 3: Isometric SVG Control Matrix Rig (anatomy styling via CSS vars) */
+    .rig-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 290px;
+    }
+
+    .svg-base { fill: var(--surface-container-high); stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-base-side { fill: var(--surface-container); stroke: var(--on-surface); stroke-width: 1.2; }
+    .svg-post { fill: var(--primary); stroke: var(--on-surface); stroke-width: 1; }
+    .svg-valve-ok { fill: var(--positive); stroke: var(--on-surface); stroke-width: 1.2; }
+    .svg-valve-warn { fill: var(--warning); stroke: var(--on-surface); stroke-width: 1.2; }
+    .svg-leak-active { fill: var(--error); stroke: var(--on-surface); stroke-width: 1.4; }
+    .svg-leak-sealed { fill: var(--positive); stroke: var(--on-surface); stroke-width: 1.2; }
+    .svg-dial-face { fill: var(--surface-container-low); stroke: var(--outline); stroke-width: 2; }
+    .svg-needle { stroke: var(--error); stroke-width: 2.5; stroke-linecap: round; transition: transform var(--dur-long) var(--ease-out); }
+    .svg-text-mono { font-family: var(--font-label); font-size: 10px; fill: var(--on-surface); }
+    .svg-text-light { font-family: var(--font-label); font-size: 9px; fill: var(--on-primary); }
+
+    .switch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .toggle-chip.is-alert {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .toggle-chip.is-sealed {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .risk-pill {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+    }
+
+    .risk-low { background: var(--positive-soft); color: var(--positive); border: 1px solid var(--positive); }
+    .risk-med { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning); }
+    .risk-high { background: var(--error-soft); color: var(--error); border: 1px solid var(--error); }
+
+    /* Chapter 4: Sampling Carriage Track */
+    .track-rail {
+      background: var(--surface-container);
+      border: var(--hairline);
+      padding: var(--space-md);
+      position: relative;
+    }
+
+    .carriage-nodes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .carriage-node {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-xs);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .carriage-node.is-visited {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+      transform: translateY(-3px);
+    }
+
+    .finding-item {
+      border-left: 3px solid var(--outline);
+      background: var(--background);
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-xs);
+      font-size: 0.82rem;
+    }
+
+    .finding-item.is-exception {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    .finding-item.is-clean {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+
+    /* Chapter 5: ARM Sliders & Hydraulic Fluid Column */
+    .slider-group {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: var(--space-sm);
+      align-items: end;
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-sm);
+    }
+
+    .slider-label-block label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: 4px;
+    }
+
+    .slider-label-block input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .num-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 4px var(--space-xs);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      text-align: right;
+      border-radius: var(--rounded);
+    }
+
+    .arm-visual-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-md);
+      align-items: stretch;
+      margin-top: var(--space-sm);
+    }
+
+    .fluid-column-box {
+      border: 1px solid var(--outline);
+      background: var(--background);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 170px;
+      position: relative;
+    }
+
+    .fluid-meter-track {
+      width: 56px;
+      height: 120px;
+      margin: 0 auto;
+      border: 2px solid var(--on-surface);
+      background: var(--surface-container);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .fluid-meter-fill {
+      width: 100%;
+      background: var(--primary);
+      transition: height var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .fluid-meter-fill.is-high-evidence {
+      background: var(--error);
+    }
+
+    .fluid-meter-fill.is-med-evidence {
+      background: var(--warning);
+    }
+
+    .fluid-meter-fill.is-low-evidence {
+      background: var(--positive);
+    }
+
+    .actuator-track {
+      height: 22px;
+      background: var(--surface-container);
+      border: 1px solid var(--on-surface);
+      margin-top: var(--space-xs);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .actuator-piston {
+      height: 100%;
+      background: var(--primary);
+      border-right: 4px solid var(--outline);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Challenge Quiz */
+    .challenge-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .quiz-item {
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+    }
+
+    .quiz-item:last-child {
+      border-bottom: none;
+    }
+
+    .quiz-choices {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .quiz-choice-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+    }
+
+    .quiz-choice-btn.is-chosen {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .quiz-choice-btn.is-right {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+
+    .quiz-choice-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+
+    .quiz-feedback {
+      margin-top: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.82rem;
+      background: var(--surface-container);
+      border-left: 3px solid var(--outline);
+    }
+
+    .status-toast {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      min-height: 1.25rem;
+    }
+
+    /* Footer Sources Note */
+    .book-colophon {
+      max-width: 1380px;
+      margin: var(--space-md) auto 0;
+      padding: var(--space-md);
+      border-top: var(--hairline);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .book-spread {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .book-spread::after {
+        display: none;
+      }
+      .book-page-left {
+        border-right: none;
+        border-bottom: var(--brass-rule);
+        padding: var(--space-lg);
+      }
+      .book-page-right {
+        padding: var(--space-lg);
+      }
+      .cutoff-floor {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cutoff-gate-wall {
+        writing-mode: horizontal-tb;
+        padding: var(--space-xs);
+        transform: none;
+      }
+      .arm-visual-stage {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .workspace {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .title-band {
+        padding: var(--space-md);
+      }
+      .book-page-left, .book-page-right {
+        padding: var(--space-md);
+      }
+      .carriage-nodes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .slider-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <div class="title-kicker">Buku Hidup 3D Interaktif • Auditing II (Arens Ed. 18, Bab 14)</div>
+        <h1>Audit Siklus Penjualan &amp; Penagihan: PT Nusantara Jaya Distrindo</h1>
+        <p class="lede">
+          Eksplorasi kertas kerja pemeriksaan tahun buku 31 Desember 2025 melalui simulasi pisah batas, anatomi fungsi bisnis, matriks risiko pengendalian, uji transaksi, dan Model Risiko Audit.
+        </p>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn-toolbar" id="btn-teacher" aria-pressed="false" onclick="toggleTeacherMode()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span id="lbl-teacher">Mode Guru</span>
+        </button>
+        <button type="button" class="btn-toolbar" id="btn-audio" aria-pressed="true" onclick="toggleAudio()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="lbl-audio">Audio Kertas: Aktif</span>
+        </button>
+        <button type="button" class="btn-toolbar" id="btn-theme" aria-pressed="false" onclick="toggleTheme()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="lbl-theme">Mode Malam</span>
+        </button>
+        <button type="button" class="btn-toolbar" onclick="exportAuditMemo()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Unduh KKP</span>
+        </button>
+        <button type="button" class="btn-toolbar" id="btn-reset" onclick="handleResetProgress(this)">
+          <span>Reset Progres</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Chapter Navigation Tabs -->
+    <nav class="chapter-nav" aria-label="Navigasi Bab Buku Hidup">
+      <div class="chapter-tabs" id="chapter-tabs"></div>
+      <div class="chapter-stepper">
+        <button type="button" class="btn-secondary" id="btn-prev-chap" onclick="stepChapter(-1)">&larr; Bab Sebelumnya</button>
+        <button type="button" class="btn-primary" id="btn-next-chap" onclick="stepChapter(1)">Bab Berikutnya &rarr;</button>
+      </div>
+    </nav>
+
+    <div class="status-toast" id="status-toast" aria-live="polite"></div>
+
+    <!-- Physical Open Book Two-Page Spread -->
+    <section class="book-stage" id="book-stage" aria-label="Buku Fisik Terbuka">
+      <div class="book-cover-rim">
+        <div class="teacher-banner">
+          <span>MODE GURU AKTIF — TAMPILAN PROYEKTOR LAYAR PENUH</span>
+          <button type="button" class="btn-mini" onclick="toggleTeacherMode()">Tampilkan Kembali Halaman Kiri</button>
+        </div>
+        <div class="book-spread" id="book-spread">
+          <!-- LEFT PAGE: Theory, Formula, & Predict-Then-Reveal Flap -->
+          <article class="book-page book-page-left" id="left-page" aria-label="Halaman Kiri: Teori dan Prediksi"></article>
+          <!-- RIGHT PAGE: 3D Pop-Up Model & Interactive Audit Simulator -->
+          <article class="book-page book-page-right" id="right-page" aria-label="Halaman Kanan: Laboratorium Pop-Up 3D"></article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="book-colophon">
+      <span>Rujukan Utama: Alvin A. Arens, Randal J. Elder, &amp; Mark S. Beasley (2023), <em>Auditing and Assurance Services: An Integrated Approach</em>, Edisi ke-18, Bab 14.</span>
+      <span>Data Kasus: Kertas Kerja Pemeriksaan &amp; Ringkasan Eksekutif Audit PT Nusantara Jaya Distrindo (Periode 31 Des 2025).</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       1. PURE AUDIT DOMAIN DATA & STATE
+       ========================================================================= */
+    const CHAPTER_META = [
+      { id: 1, code: `BAB 01`, short: `Misteri Pisah Batas` },
+      { id: 2, code: `BAB 02`, short: `Anatomi 5 & 8` },
+      { id: 3, code: `BAB 03`, short: `Matriks Risiko` },
+      { id: 4, code: `BAB 04`, short: `Lab Pengujian` },
+      { id: 5, code: `BAB 05`, short: `Tantangan ARM` }
+    ];
+
+    const PREDICT_DATA = {
+      1: {
+        misconception: `Miskonsepsi Tanggal Faktur vs Pengiriman Aktual`,
+        question: `Faktur FK-2026-0001 (Rp 115 Jt) dicetak di sistem akuntansi tertanggal 31 Desember 2025, tetapi barangnya baru keluar gudang pada 2 Januari 2026 (SJ-11502). Bagaimana pengakuan pendapatan yang benar?`,
+        options: [
+          `Tetap diakui sebagai penjualan 2025 karena faktur sudah diterbitkan pada 31 Desember.`,
+          `Harus dikeluarkan dari penjualan 2025 (AJE Reversal) karena pengendalian barang baru berpindah saat dikirim 2 Januari 2026.`,
+          `Diakui 50% pada tahun 2025 dan 50% pada tahun 2026 sebagai pendapatan ditangguhkan.`
+        ],
+        correctIndex: 1,
+        explanation: `Berdasarkan standar akuntansi dan Arens Bab 14 (Tujuan Timing/Cutoff), pendapatan penjualan tidak ditentukan oleh tanggal pencetakan faktur, melainkan saat kewajiban pelaksanaan terpenuhi dan barang dikirim (pengendalian berpindah). Mencatat pengiriman Januari sebagai penjualan Desember menyebabkan overstatement Penjualan dan Piutang Usaha 2025.`
+      },
+      2: {
+        misconception: `Miskonsepsi Pengujian Saldo Akhir Tanpa Memahami Transaksi`,
+        question: `Mengapa auditor menurut Arens Bab 14 memusatkan perhatian awal pada 5 kelompok transaksi siklus penjualan sebelum menguji saldo akhir Piutang Usaha?`,
+        options: [
+          `Karena seluruh saldo akhir Piutang Usaha dan Penyisihan terbentuk dari akumulasi input serta pemrosesan 5 kelas transaksi tersebut.`,
+          `Karena saldo akhir Piutang Usaha tidak pernah perlu dikonfirmasi ke pelanggan eksternal.`,
+          `Karena pengujian transaksi selalu menggantikan kebutuhan pemeriksaan kas di bank.`
+        ],
+        correctIndex: 0,
+        explanation: `Arens Bab 14 menegaskan bahwa keakuratan output sistem akuntansi (saldo neraca Piutang Usaha dan Penyisihan) bergantung langsung pada keakuratan input dan pemrosesan kelas transaksi (Penjualan, Penerimaan Kas, Retur, Penghapusan Piutang, dan Beban Piutang Ragu-ragu).`
+      },
+      3: {
+        misconception: `Miskonsepsi Agregasi Risiko Pengendalian`,
+        question: `Pada PT NJD, 5 dari 7 tujuan audit transaksi berisiko pengendalian Rendah (Low), sedangkan Occurrence (D1) dan Timing (D2) berisiko Sedang (Medium). Apakah auditor boleh menyimpulkan Risiko Pengendalian siklus secara menyeluruh adalah Rendah?`,
+        options: [
+          `Boleh, karena mayoritas tujuan audit (lebih dari 70%) sudah berisiko Rendah.`,
+          `Tidak boleh; Risiko Pengendalian dinilai per tujuan audit transaksi, sehingga Occurrence dan Timing tetap Medium dan menuntut perluasan uji substantif terkait.`,
+          `Boleh, asalkan Direktur Keuangan menandatangani surat representasi manajemen.`
+        ],
+        correctIndex: 1,
+        explanation: `Dalam metodologi Matriks Risiko Pengendalian Arens Bab 14, penilaian risiko tidak dirata-ratakan. Kelemahan spesifik D1 (duplikasi faktur) dan D2 (lemahnya kontrol cutoff akhir tahun) langsung menaikkan risiko Occurrence dan Timing ke Sedang (Medium), sehingga auditor wajib memperluas pengujian substantif pada dua area tersebut.`
+      },
+      4: {
+        misconception: `Miskonsepsi Arah Pengujian Tracing vs Vouching`,
+        question: `Untuk menguji apakah seluruh barang yang benar-benar telah dikirim kepada pelanggan PT NJD sudah dicatat dalam Jurnal Penjualan (Tujuan Completeness), dari mana arah penelusuran auditor harus dimulai?`,
+        options: [
+          `Memilih sampel dari Jurnal Penjualan lalu menelusuri mundur ke Faktur dan Surat Jalan (Vouching).`,
+          `Memilih sampel dari arsip Surat Jalan bernomor urut (Prenumbered Shipping Documents) lalu menelusuri maju ke Jurnal Penjualan (Tracing).`,
+          `Menghitung ulang total penjumlahan ke bawah (footing) Jurnal Penjualan saja.`
+        ],
+        correctIndex: 1,
+        explanation: `Arah pengujian audit adalah kunci! Tracing bergerak dari dokumen sumber (Surat Jalan) menuju catatan akuntansi (Jurnal Penjualan) untuk mendeteksi pengiriman yang belum tercatat (Completeness/Understatement). Sebaliknya, Vouching bergerak dari Jurnal ke dokumen pendukung untuk menguji Occurrence (Overstatement).`
+      },
+      5: {
+        misconception: `Miskonsepsi Arah Hubungan Terbalik PDR dan Volume Bukti`,
+        question: `Akibat temuan kelemahan cutoff dan otorisasi kredit PT NJD, auditor menaikkan taksiran Risiko Pengendalian (CR) dari Rendah ke Sedang. Bagaimana dampaknya terhadap Planned Detection Risk (PDR) dan jumlah sampel konfirmasi piutang?`,
+        options: [
+          `PDR dinaikkan sehingga sampel konfirmasi piutang dapat dikurangi menjadi lebih sedikit.`,
+          `PDR diturunkan, sehingga auditor wajib memperluas bukti substantif (konfirmasi positif piutang naik dari 40 ke 65 sampel).`,
+          `PDR tetap konstan karena IR dan AAR tidak berubah.`
+        ],
+        correctIndex: 1,
+        explanation: `Berdasarkan persamaan PDR = AAR / (IR x CR), ketika CR meningkat di penyebut, nilai PDR akan mengecil (lebih ketat). Karena PDR berbanding terbalik dengan jumlah bukti audit yang dibutuhkan, penurunan PDR memaksa auditor mengumpulkan bukti substantif Tahap III yang lebih luas (40 menjadi 65 konfirmasi positif).`
+      }
+    };
+
+    const STATIONS_CH2 = [
+      { id: 1, group: 1, name: `1. Pemrosesan Pesanan Pelanggan`, doc: `Pesanan Pelanggan (Customer Order) & Order Penjualan (Sales Order)`, desc: `Menerima permintaan pembelian barang FMCG dari pelanggan (>92% kredit) sebagai dasar penerbitan Sales Order.`, accounts: [`Sales`, `AR`] },
+      { id: 2, group: 1, name: `2. Persetujuan Kredit`, doc: `Otorisasi Kredit ERP / Nota Manajer Kredit`, desc: `Memeriksa batas limit kredit pelanggan sebelum barang dikirim agar risiko piutang tak tertagih terkendali.`, accounts: [`AR`] },
+      { id: 3, group: 1, name: `3. Pengiriman Barang`, doc: `Surat Jalan Prenumbered (Bill of Lading)`, desc: `Titik krusial transfer pengendalian barang dan dasar penentuan pisah batas (cutoff) pengakuan penjualan.`, accounts: [`Sales`, `AR`] },
+      { id: 4, group: 1, name: `4. Penagihan & Pencatatan Penjualan`, doc: `Faktur Penjualan, File & Jurnal Penjualan, Buku Pembantu Piutang`, desc: `Mengalikan kuantitas terkirim dengan daftar harga resmi terkunci dan membukukan otomatis ke GL dan Sub-Ledger.`, accounts: [`Sales`, `AR`] },
+      { id: 5, group: 2, name: `5. Pemrosesan & Pencatatan Penerimaan Kas`, doc: `Remittance Advice, Prelisting Kas, Jurnal Penerimaan Kas`, desc: `Memastikan seluruh pelunasan piutang disetor tepat waktu ke bank tanpa penyalahgunaan atau skema lapping.`, accounts: [`Cash`, `AR`, `Discount`] },
+      { id: 6, group: 3, name: `6. Retur & Pengurangan Penjualan`, doc: `Memo Kredit (Credit Memo) & Jurnal Retur Penjualan`, desc: `Mencatat pengembalian barang atau potongan harga resmi setelah diverifikasi dokumen penerimaan barang kembali.`, accounts: [`Returns`, `AR`] },
+      { id: 7, group: 4, name: `7. Penghapusan Piutang Tak Tertagih`, doc: `Formulir Otorisasi Penghapusan Piutang & Jurnal Umum`, desc: `Menghapus saldo piutang macet setelah seluruh upaya penagihan gagal dengan persetujuan pejabat berwenang.`, accounts: [`AR`, `Allowance`] },
+      { id: 8, group: 5, name: `8. Penyisihan Piutang Ragu-ragu`, doc: `Analisis Umur Piutang & Jurnal Umum Penyesuaian`, desc: `Mengestimasi beban piutang tak tertagih akhir periode agar Piutang Usaha disajikan pada nilai realisasi bersih.`, accounts: [`Allowance`, `BadDebt`] }
+    ];
+
+    const GROUPS_CH2 = [
+      { id: 1, label: `1. Penjualan (Kredit & Tunai)`, sum: `Rp 14,5 M (sebelum AJE #1) • 4 Fungsi Bisnis` },
+      { id: 2, label: `2. Penerimaan Kas`, sum: `Proof of Cash 100% Valid • Bebas Lapping` },
+      { id: 3, label: `3. Retur & Pengurangan Penjualan`, sum: `Dikontrol Memo Kredit Bernomor Urut` },
+      { id: 4, label: `4. Penghapusan Piutang Tak Tertagih`, sum: `Memerlukan Otorisasi Khusus Manajemen` },
+      { id: 5, label: `5. Estimasi Beban Piutang Ragu-ragu`, sum: `Menentukan Nilai Realisasi Bersih Piutang` }
+    ];
+
+    const MATRIX_CH3 = [
+      { obj: `Keberadaan (Occurrence)`, controls: `C1 (Kredit ERP), C2 (Surat Jalan Terotorisasi), C3 (Pemisahan Tugas)`, defKey: `d1`, defLabel: `D1: Kurang verifikasi duplikasi faktur`, baseRisk: `Medium`, fixedRisk: `Low` },
+      { obj: `Kelengkapan (Completeness)`, controls: `C4 (Surat Jalan Prenumbered), C5 (Batch Total Kirim vs Tagih)`, defKey: null, defLabel: `Tidak ada defisiensi signifikan`, baseRisk: `Low`, fixedRisk: `Low` },
+      { obj: `Keakuratan (Accuracy)`, controls: `C6 (Master Daftar Harga Terkunci), C7 (Rekening Koran Bulanan)`, defKey: null, defLabel: `Tidak ada defisiensi signifikan`, baseRisk: `Low`, fixedRisk: `Low` },
+      { obj: `Posting & Pengikhtisaran`, controls: `C8 (Posting Otomatis ERP), C9 (Rekonsiliasi Sub-Ledger vs GL)`, defKey: null, defLabel: `Tidak ada defisiensi signifikan`, baseRisk: `Low`, fixedRisk: `Low` },
+      { obj: `Klasifikasi (Classification)`, controls: `C10 (Verifikasi Kode Akun pada Bagan Akun)`, defKey: null, defLabel: `Tidak ada defisiensi signifikan`, baseRisk: `Low`, fixedRisk: `Low` },
+      { obj: `Penetapan Waktu (Timing / Cutoff)`, controls: `C4 (Pencatatan Harian Surat Jalan)`, defKey: `d2`, defLabel: `D2: Kurang kontrol cutoff pengiriman akhir tahun`, baseRisk: `Medium`, fixedRisk: `Low` },
+      { obj: `Penyajian (Presentation)`, controls: `C11 (Review Direktur Keuangan atas Pengungkapan Pendapatan)`, defKey: null, defLabel: `Tidak ada defisiensi signifikan`, baseRisk: `Low`, fixedRisk: `Low` }
+    ];
+
+    const LAB_MODES_CH4 = {
+      vouching: {
+        title: `Vouching: Jurnal Penjualan → Faktur → Surat Jalan & Pesanan`,
+        purpose: `Menguji Keberadaan (Occurrence) & Keakuratan (Accuracy) — Sampel 65 Faktur`,
+        steps: [`1. Jurnal Penjualan`, `2. Faktur Penjualan`, `3. Surat Jalan`, `4. Otorisasi Kredit & Harga`],
+        findings: [
+          { type: `exception`, code: `FK-2025-1005`, text: `PT Abadi Sentosa (Rp 125.000.000): Disetujui tanpa otorisasi tertulis Manajer Kredit meski melebihi limit Rp 75.000.000.` },
+          { type: `exception`, code: `FK-2025-1120`, text: `Toko Rejeki Grosir: Pemotongan harga khusus Rp 2.500.000 menyimpang dari Master Daftar Harga ERP tanpa otorisasi Direktur Pemasaran.` },
+          { type: `clean`, code: `63 Faktur Lainnya`, text: `Didukung Surat Jalan sah, kuantitas sesuai batch, dan harga sesuai master ERP.` }
+        ]
+      },
+      tracing: {
+        title: `Tracing & Cutoff: Surat Jalan Prenumbered → Jurnal Penjualan`,
+        purpose: `Menguji Kelengkapan (Completeness) & Ketepatan Waktu (Timing) — 100 Dokumen + 30 Cutoff`,
+        steps: [`1. Arsip Surat Jalan`, `2. Cek Urutan Nomor`, `3. Bandingkan Tgl Kirim`, `4. Jurnal Penjualan 2025`],
+        findings: [
+          { type: `exception`, code: `FK-2026-0001 / SJ-11502`, text: `Rp 115.000.000 — Barang dikirim 2 Januari 2026, namun sudah dicatat sebagai penjualan 31 Des 2025 (Overstatement).` },
+          { type: `exception`, code: `FK-2026-0004 / SJ-11505`, text: `Rp 48.000.000 — Barang dikirim 3 Januari 2026, namun sudah dicatat sebagai penjualan 31 Des 2025 (Overstatement).` },
+          { type: `clean`, code: `Urutan Surat Jalan`, text: `Seluruh urutan nomor prenumbered lengkap tanpa pengiriman yang luput dicatat.` }
+        ]
+      },
+      cash: {
+        title: `Proof of Cash Receipts: Prelisting Kas ↔ Jurnal Kas ↔ Bank`,
+        purpose: `Menguji Penerimaan Kas & Deteksi Skema Lapping — Rekonsiliasi Total Periode`,
+        steps: [`1. Prelisting Kas Harian`, `2. Slip Setoran Bank`, `3. Jurnal Penerimaan Kas`, `4. Rekening Koran Bank`],
+        findings: [
+          { type: `clean`, code: `Proof of Cash 100% Valid`, text: `Total penerimaan kas tercatat pada Jurnal Penerimaan Kas cocok 100% dengan mutasi kredit Rekening Koran Bank.` },
+          { type: `clean`, code: `Anti-Lapping Terverifikasi`, text: `Tanggal pencatatan di buku pembantu piutang sinkron dengan tanggal setoran bank; tidak ada indikasi tunda-catat (lapping).` }
+        ]
+      }
+    };
+
+    const CHALLENGE_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `1. Total penjualan PT NJD sebelum penyesuaian adalah Rp 14.500.000.000. Setelah menemukan FK-2026-0001 (Rp 115 Jt) dan FK-2026-0004 (Rp 48 Jt) yang dikirim Januari 2026, berapakah saldo Penjualan PT NJD yang wajar per 31 Des 2025?`,
+        choices: [
+          `Rp 14.500.000.000`,
+          `Rp 14.385.000.000`,
+          `Rp 14.337.000.000`
+        ],
+        correct: 2,
+        rationale: `Rp 14.500.000.000 - (Rp 115.000.000 + Rp 48.000.000) = Rp 14.337.000.000 melalui AJE #1 (Debit Penjualan, Kredit Piutang Usaha).`
+      },
+      {
+        id: `q2`,
+        prompt: `2. Temuan faktur FK-2025-1005 (PT Abadi Sentosa) senilai Rp 125 Jt melampaui limit kredit Rp 75 Jt tanpa persetujuan Manajer Kredit. Tujuan audit apakah yang paling terdampak pada saldo akhir Tahap III?`,
+        choices: [
+          `Kelengkapan (Completeness) utang usaha`,
+          `Nilai Realisasi Bersih (Realizable Value) Piutang Usaha & Kecukupan Penyisihan Piutang Ragu-ragu`,
+          `Klasifikasi beban sewa kantor`
+        ],
+        correct: 1,
+        rationale: `Pelanggaran persetujuan kredit meningkatkan risiko piutang tak tertagih, sehingga auditor harus memperketat pengujian kecukupan Penyisihan Piutang Ragu-ragu (Realizable Value).`
+      },
+      {
+        id: `q3`,
+        prompt: `3. Prosedur audit manakah yang tepat untuk membuktikan tidak adanya pengiriman barang yang belum ditagih (Completeness)?`,
+        choices: [
+          `Tracing dari arsip Surat Jalan bernomor urut ke Jurnal Penjualan`,
+          `Vouching dari Jurnal Penjualan ke Faktur dan Pesanan Pelanggan`,
+          `Memeriksa pengesahan Memo Kredit oleh manajer`
+        ],
+        correct: 0,
+        rationale: `Tracing dari Surat Jalan ke Jurnal Penjualan memastikan setiap barang yang keluar gudang telah ditagih dan dicatat.`
+      },
+      {
+        id: `q4`,
+        prompt: `4. Jika AAR ditetapkan 5%, Inherent Risk (IR) = 50%, dan Control Risk (CR) = 60% akibat D1 & D2, berapakah Planned Detection Risk (PDR) menurut Model Risiko Audit?`,
+        choices: [
+          `16,7%`,
+          `25,0%`,
+          `8,3%`
+        ],
+        correct: 0,
+        rationale: `PDR = AAR / (IR × CR) = 0,05 / (0,50 × 0,60) = 0,05 / 0,30 = 0,1667 atau 16,7%.`
+      },
+      {
+        id: `q5`,
+        prompt: `5. Apa keputusan tepat auditor PT NJD untuk Tahap III setelah ditemukan defisiensi cutoff (D2) dan duplikasi/otorisasi (D1)?`,
+        choices: [
+          `Menghilangkan konfirmasi piutang dan mengandalkan prosedur analitis saja`,
+          `Memperluas sampel Konfirmasi Positif Piutang Usaha dari 40 menjadi 65 sampel dan merekomendasikan penguncian ERP berbasis status 'Shipped'`,
+          `Menerbitkan opini tidak wajar (Adverse) tanpa mengusulkan AJE #1`
+        ],
+        correct: 1,
+        rationale: `Sesuai Kertas Kerja Pemeriksaan PT NJD, auditor memperluas konfirmasi positif piutang (40 → 65 sampel), menguji kecukupan penyisihan, dan mengusulkan Management Letter untuk penguncian ERP.`
+      }
+    ];
+
+    /* Persistent Application State */
+    let appState = {
+      currentChapter: 1,
+      teacherMode: false,
+      audioEnabled: true,
+      darkMode: false,
+      popupView: `iso-left`,
+      predictions: {},       // { 1: selectedIdx, ... }
+      revealedFlaps: {},     // { 1: true, ... }
+      cutoffCorrected: { f1: false, f2: false },
+      selectedGroupCh2: 1,
+      selectedStationCh2: 3,
+      explodedCh2: false,
+      controlsCh3: { d1Active: true, d2Active: true },
+      selectedObjCh3: 5,
+      labModeCh4: `vouching`,
+      labStepCh4: 0,
+      arm: { aar: 5, ir: 50, cr: 60 },
+      challengeAnswers: {},  // { q1: idx, ... }
+      challengeSubmitted: false
+    };
+
+    let audioCtx = null;
+
+    /* =========================================================================
+       2. WEB AUDIO API (PURE OFFLINE SYNTHESIS FOR PAPER FLIP & MECHANICAL CLICK)
+       ========================================================================= */
+    function ensureAudioCtx() {
+      if (!appState.audioEnabled) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) {
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === `suspended`) {
+        audioCtx.resume().catch(function() {});
+      }
+      return audioCtx;
+    }
+
+    function playPaperFlipSound() {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      try {
+        const dur = 0.24;
+        const bufferSize = Math.floor(ctx.sampleRate * dur);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          const env = Math.sin((i / bufferSize) * Math.PI);
+          data[i] = (Math.random() * 2 - 1) * env * 0.28;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = `bandpass`;
+        filter.frequency.setValueAtTime(1100, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(2400, ctx.currentTime + dur);
+        filter.Q.value = 1.6;
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.01, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.25, ctx.currentTime + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + dur);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start();
+      } catch (e) {
+        /* ignore audio gesture limits */
+      }
+    }
+
+    function playMechanicalClick(pitch) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = `triangle`;
+        osc.frequency.setValueAtTime(pitch || 420, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.06);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.07);
+      } catch (e) {
+        /* ignore */
+      }
+    }
+
+    /* =========================================================================
+       3. STATE PERSISTENCE HELPERS (NOTEBOOKAPPAPI)
+       ========================================================================= */
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* silent fallback */
+        }
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById(`status-toast`);
+      if (!el) return;
+      el.textContent = msg;
+    }
+
+    /* =========================================================================
+       4. FORMATTING & DOMAIN CALCULATIONS
+       ========================================================================= */
+    function formatRupiah(num) {
+      const abs = Math.abs(Math.round(num));
+      return `Rp ` + abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, `.`);
+    }
+
+    function calcAjeTotals() {
+      const a1 = appState.cutoffCorrected.f1 ? 115000000 : 0;
+      const a2 = appState.cutoffCorrected.f2 ? 48000000 : 0;
+      const reversed = a1 + a2;
+      const unaudited = 14500000000;
+      const remainingOverstatement = 163000000 - reversed;
+      const adjustedSales = unaudited - reversed;
+      return { a1, a2, reversed, remainingOverstatement, unaudited, adjustedSales };
+    }
+
+    function calcArmMetrics() {
+      const aar = Math.max(1, Math.min(10, Number(appState.arm.aar) || 5)) / 100;
+      const ir = Math.max(20, Math.min(100, Number(appState.arm.ir) || 50)) / 100;
+      const cr = Math.max(20, Math.min(100, Number(appState.arm.cr) || 60)) / 100;
+      const denom = Math.max(0.01, ir * cr);
+      const rawPdr = aar / denom;
+      const pdrPct = Math.min(100, Math.round(rawPdr * 1000) / 10);
+      // Evidence inverse scale: lower PDR -> more evidence & confirmations (40 at low CR -> 65+ at PT NJD Medium CR)
+      let evidenceIndex = Math.round(Math.max(15, Math.min(100, 100 - pdrPct * 1.45)));
+      let confirmSamples = 40;
+      if (pdrPct <= 10) confirmSamples = 80;
+      else if (pdrPct <= 18) confirmSamples = 65;
+      else if (pdrPct <= 28) confirmSamples = 52;
+      else confirmSamples = 40;
+
+      let evidenceTier = `Bukti Minimal`;
+      let tierClass = `is-low-evidence`;
+      if (pdrPct <= 18) {
+        evidenceTier = `Bukti Maksimal (Perluas Konfirmasi)`;
+        tierClass = `is-high-evidence`;
+      } else if (pdrPct <= 30) {
+        evidenceTier = `Bukti Standar`;
+        tierClass = `is-med-evidence`;
+      }
+      return {
+        aarPct: Math.round(aar * 100),
+        irPct: Math.round(ir * 100),
+        crPct: Math.round(cr * 100),
+        pdrPct,
+        evidenceIndex,
+        confirmSamples,
+        evidenceTier,
+        tierClass
+      };
+    }
+
+    function isChapterCompleted(chId) {
+      return Boolean(appState.revealedFlaps[chId]);
+    }
+
+    /* =========================================================================
+       5. RENDER FUNCTIONS (HEADER, TABS, LEFT PAGE, RIGHT PAGE)
+       ========================================================================= */
+    function renderChrome() {
+      document.documentElement.setAttribute(`data-theme`, appState.darkMode ? `dark` : `light`);
+      document.body.classList.toggle(`teacher-mode`, Boolean(appState.teacherMode));
+
+      const btnTeacher = document.getElementById(`btn-teacher`);
+      const lblTeacher = document.getElementById(`lbl-teacher`);
+      if (btnTeacher && lblTeacher) {
+        btnTeacher.setAttribute(`aria-pressed`, String(Boolean(appState.teacherMode)));
+        lblTeacher.textContent = appState.teacherMode ? `Keluar Mode Guru` : `Mode Guru`;
+      }
+
+      const btnAudio = document.getElementById(`btn-audio`);
+      const lblAudio = document.getElementById(`lbl-audio`);
+      if (btnAudio && lblAudio) {
+        btnAudio.setAttribute(`aria-pressed`, String(Boolean(appState.audioEnabled)));
+        lblAudio.textContent = appState.audioEnabled ? `Audio Kertas: Aktif` : `Audio Kertas: Hening`;
+      }
+
+      const btnTheme = document.getElementById(`btn-theme`);
+      const lblTheme = document.getElementById(`lbl-theme`);
+      if (btnTheme && lblTheme) {
+        btnTheme.setAttribute(`aria-pressed`, String(Boolean(appState.darkMode)));
+        lblTheme.textContent = appState.darkMode ? `Mode Kertas Siang` : `Mode Malam`;
+      }
+
+      const tabsEl = document.getElementById(`chapter-tabs`);
+      if (tabsEl) {
+        tabsEl.innerHTML = CHAPTER_META.map(function(ch) {
+          const active = ch.id === appState.currentChapter ? ` is-active` : ``;
+          const done = isChapterCompleted(ch.id) ? ` is-completed` : ``;
+          const mark = isChapterCompleted(ch.id) ? `✓` : String(ch.id);
+          return `
+            <button type="button" class="chapter-tab${active}${done}" onclick="goToChapter(${ch.id})">
+              <span class="tab-status" aria-hidden="true">${mark}</span>
+              <span>
+                <span class="tab-num">${ch.code}</span><br>
+                <span class="tab-title">${ch.short}</span>
+              </span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      const prevBtn = document.getElementById(`btn-prev-chap`);
+      const nextBtn = document.getElementById(`btn-next-chap`);
+      if (prevBtn) prevBtn.disabled = appState.currentChapter <= 1;
+      if (nextBtn) nextBtn.disabled = appState.currentChapter >= 5;
+    }
+
+    function renderPredictBox(chId) {
+      const p = PREDICT_DATA[chId];
+      if (!p) return ``;
+      const chosen = appState.predictions[chId];
+      const revealed = Boolean(appState.revealedFlaps[chId]);
+      const isRight = chosen === p.correctIndex;
+
+      const optionsHtml = p.options.map(function(opt, idx) {
+        const selectedCls = chosen === idx ? ` is-selected` : ``;
+        return `
+          <button type="button" class="predict-option${selectedCls}" onclick="selectPrediction(${chId}, ${idx})">
+            <span class="tab-num">${String.fromCharCode(65 + idx)}.</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const coverCls = revealed ? ` is-lifted` : ``;
+      const revealCls = revealed ? (` is-visible ` + (isRight ? `is-correct` : `is-misconception`)) : ``;
+      const verdict = isRight
+        ? `Prediksi Tepat — Bebas Miskonsepsi`
+        : `Perhatian Miskonsepsi (${p.misconception})`;
+
+      return `
+        <section class="predict-box" aria-label="Flap Tebak lalu Singkap">
+          <div class="predict-header">
+            <span class="predict-badge">Tebak Lalu Singkap</span>
+            <span class="figure-label">${p.misconception}</span>
+          </div>
+          <p class="predict-question">${p.question}</p>
+          <div class="predict-options">${optionsHtml}</div>
+          <div class="flap-wrapper">
+            <div class="flap-cover${coverCls}">
+              <p style="margin: 0 0 var(--space-sm); font-size: 0.85rem;">
+                Pilih salah satu hipotesis di atas terlebih dahulu untuk membuka segel kertas jawaban ilmiah.
+              </p>
+              <button type="button" class="btn-primary" ${chosen === undefined ? `disabled` : ``} onclick="revealFlap(${chId})">
+                Singkap Penjelasan Ilmiah
+              </button>
+            </div>
+            <div class="flap-reveal${revealCls}">
+              <div class="auditor-note-title">${verdict}</div>
+              <p style="margin: 0; font-size: 0.9rem;">${p.explanation}</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLeftPage() {
+      const el = document.getElementById(`left-page`);
+      if (!el) return;
+      const ch = appState.currentChapter;
+
+      let content = ``;
+      if (ch === 1) {
+        content = `
+          <div class="page-folio"><span>Halaman Kiri • Bab 01</span><span>Arens Bab 14 • PT NJD</span></div>
+          <h2 class="chapter-heading">Dilema &amp; Fenomena Pisah Batas PT NJD</h2>
+          <div class="narrative-prose">
+            <p>PT Nusantara Jaya Distrindo (PT NJD) adalah distributor barang konsumsi (FMCG) nasional dengan lebih dari 92% pendapatan berasal dari penjualan kredit.</p>
+            <p>Pada penutupan buku 31 Desember 2025, pembukuan klien mencatat total Penjualan Rp 14.500.000.000, namun pengujian pisah batas (<em>cutoff</em>) menemukan anomali pengiriman awal Januari 2026.</p>
+          </div>
+          <div class="formula-card">
+            <div class="formula-label">Formula Rekonsiliasi Penjualan (AJE #1)</div>
+            <div class="formula-math">Penjualan Disesuaikan = Penjualan Semula &minus; (AJE #1a + AJE #1b)</div>
+            <div class="formula-math">Rp 14.337.000.000 = Rp 14.500.000.000 &minus; (Rp 115.000.000 + Rp 48.000.000)</div>
+          </div>
+          <div class="auditor-note">
+            <div class="auditor-note-title">Catatan Kertas Kerja Auditor</div>
+            Faktur <strong>FK-2026-0001</strong> (Rp 115 Jt) dan <strong>FK-2026-0004</strong> (Rp 48 Jt) baru dikirim lewat Surat Jalan 2 &amp; 3 Januari 2026, sehingga belum memenuhi syarat pengakuan pendapatan tahun 2025.
+          </div>
+          ${renderPredictBox(1)}
+        `;
+      } else if (ch === 2) {
+        content = `
+          <div class="page-folio"><span>Halaman Kiri • Bab 02</span><span>Tabel 14-1 &amp; Gambar 14-1</span></div>
+          <h2 class="chapter-heading">Anatomi 5 Kelompok Transaksi &amp; 8 Fungsi Bisnis</h2>
+          <div class="narrative-prose">
+            <p>Menurut Arens, Elder, &amp; Beasley (2023), siklus penjualan dan penagihan berawal dari permintaan pesanan pelanggan dan berakhir pada konversi piutang menjadi kas di bank.</p>
+            <p>Seluruh arus informasi akuntansi mengalir melalui 5 kelas transaksi dan 8 fungsi bisnis yang bermuara ke akun Penjualan, Kas, Piutang Usaha, dan Penyisihan Piutang Ragu-ragu.</p>
+          </div>
+          <div class="formula-card">
+            <div class="formula-label">Kaitan Akun Neraca &amp; Laba Rugi</div>
+            <div class="formula-math">Piutang Akhir = Saldo Awal + Penjualan Kredit &minus; Penerimaan Kas &minus; Retur &minus; Penghapusan</div>
+          </div>
+          <div class="auditor-note">
+            <div class="auditor-note-title">Prinsip Audit Arens Bab 14</div>
+            Kecuali penjualan tunai, setiap transaksi siklus ini pada akhirnya masuk ke akun <strong>Piutang Usaha</strong> atau <strong>Penyisihan Piutang Tak Tertagih</strong>. Gunakan tombol <em>Urai Lapisan 3D</em> di halaman kanan untuk membedah setiap stasiun.
+          </div>
+          ${renderPredictBox(2)}
+        `;
+      } else if (ch === 3) {
+        content = `
+          <div class="page-folio"><span>Halaman Kiri • Bab 03</span><span>Control Risk Matrix</span></div>
+          <h2 class="chapter-heading">Matriks Risiko Pengendalian: C1–C10 vs D1 &amp; D2</h2>
+          <div class="narrative-prose">
+            <p>Auditor mengevaluasi pengendalian intern PT NJD menggunakan <em>flowchart</em>, kuesioner, dan <em>walkthrough</em> terhadap 7 tujuan audit transaksi Arens Bab 14.</p>
+            <p>Sepuluh pengendalian kunci (C1–C10) beserta review Direktur Keuangan (C11) menjaga mayoritas objektif tetap <strong>Rendah (Low)</strong>, namun dua defisiensi (D1 &amp; D2) memicu risiko <strong>Sedang (Medium)</strong>.</p>
+          </div>
+          <div class="formula-card">
+            <div class="formula-label">Aturan Matriks Risiko Pengendalian</div>
+            <div class="formula-math">Keberadaan (Occurrence) + D1 (Duplikasi Faktur) &rarr; Control Risk = Medium</div>
+            <div class="formula-math">Penetapan Waktu (Timing) + D2 (Lemah Cutoff) &rarr; Control Risk = Medium</div>
+          </div>
+          <div class="auditor-note">
+            <div class="auditor-note-title">Rekomendasi ERP (Management Letter)</div>
+            Penguncian otomatis ERP agar faktur hanya terbit saat Surat Jalan berstatus <em>Shipped</em> akan menutup kebocoran D2 dan menurunkan risiko Timing kembali ke Low.
+          </div>
+          ${renderPredictBox(3)}
+        `;
+      } else if (ch === 4) {
+        content = `
+          <div class="page-folio"><span>Halaman Kiri • Bab 04</span><span>TOC, STOT &amp; Anti-Lapping</span></div>
+          <h2 class="chapter-heading">Laboratorium Pengujian Transaksi (TOC &amp; STOT)</h2>
+          <div class="narrative-prose">
+            <p>Program audit format kinerja PT NJD menggabungkan Pengujian Pengendalian (TOC) dan Pengujian Substantif Transaksi (STOT) pada 65 faktur utama dan 30 sampel pisah batas.</p>
+            <p>Selain mengungkap salah saji pisah batas Rp 163 Jt, pengujian mengungkap pelanggaran limit kredit <strong>FK-2025-1005</strong> dan diskon tanpa otorisasi <strong>FK-2025-1120</strong>.</p>
+          </div>
+          <div class="formula-card">
+            <div class="formula-label">Kompas Arah Pengujian Audit</div>
+            <div class="formula-math">Vouching: Jurnal &rarr; Dokumen Sumber (Uji Occurrence / Overstatement)</div>
+            <div class="formula-math">Tracing: Surat Jalan &rarr; Jurnal (Uji Completeness / Understatement)</div>
+          </div>
+          <div class="auditor-note">
+            <div class="auditor-note-title">Hasil Pembuktian Kas (Proof of Cash)</div>
+            Rekonsiliasi total antara Prelisting Kas, Jurnal Penerimaan Kas, dan Rekening Koran Bank PT NJD menunjukkan hasil <strong>100% Valid</strong> dan bebas dari kecurangan <em>lapping</em>.
+          </div>
+          ${renderPredictBox(4)}
+        `;
+      } else {
+        content = `
+          <div class="page-folio"><span>Halaman Kiri • Bab 05</span><span>ARM &amp; Dampak Tahap III</span></div>
+          <h2 class="chapter-heading">Model Risiko Audit &amp; Perluasan Tahap III</h2>
+          <div class="narrative-prose">
+            <p>Keputusan pertimbangan profesional pada Tahap II secara matematis menentukan luas pengujian rinci saldo (Tahap III) melalui Model Risiko Audit (ARM).</p>
+            <p>Karena defisiensi D1 dan D2 menaikkan Risiko Pengendalian (CR) pada objektif kunci, Risiko Deteksi Direncanakan (PDR) menurun sehingga auditor wajib memperluas bukti eksternal.</p>
+          </div>
+          <div class="formula-card">
+            <div class="formula-label">Persamaan Resmi Audit Risk Model</div>
+            <div class="formula-math">PDR = AAR / (IR &times; CR)</div>
+            <div class="formula-math">Dampak PT NJD: CR Naik (Medium) &rarr; PDR Turun &rarr; Konfirmasi Positif 40 &rarr; 65 Sampel</div>
+          </div>
+          <div class="auditor-note">
+            <div class="auditor-note-title">Integrasi Tahap III (Phase III)</div>
+            Selain memperluas konfirmasi positif piutang usaha menjadi 65 sampel, tim audit wajib menguji kecukupan Penyisihan Piutang Ragu-ragu akibat pelanggaran limit kredit PT Abadi Sentosa.
+          </div>
+          ${renderPredictBox(5)}
+        `;
+      }
+
+      el.innerHTML = content;
+    }
+
+    function renderPopupViewToolbar() {
+      const views = [
+        { id: `iso-left`, label: `Isometrik 3D` },
+        { id: `top`, label: `Tampak Atas` },
+        { id: `front`, label: `Tampak Depan` },
+        { id: `iso-right`, label: `Putar Kanan` }
+      ];
+      return `
+        <div class="popup-controls-bar">
+          <span class="figure-label">Sudut Kamera Pop-Up 3D</span>
+          <div class="view-pill-group">
+            ${views.map(function(v) {
+              const cls = appState.popupView === v.id ? ` is-active` : ``;
+              return `<button type="button" class="btn-mini${cls}" onclick="setPopupView('${v.id}')">${v.label}</button>`;
+            }).join(``)}
+          </div>
+        </div>
+      `;
+    }
+
+    function getSceneViewClass() {
+      if (appState.popupView === `top`) return ` view-top`;
+      if (appState.popupView === `front`) return ` view-front`;
+      if (appState.popupView === `iso-right`) return ` view-iso-right`;
+      return ``;
+    }
+
+    function renderRightPage() {
+      const el = document.getElementById(`right-page`);
+      if (!el) return;
+      const ch = appState.currentChapter;
+
+      if (ch === 1) {
+        const totals = calcAjeTotals();
+        const f1Corrected = appState.cutoffCorrected.f1;
+        const f2Corrected = appState.cutoffCorrected.f2;
+        const bothDone = f1Corrected && f2Corrected;
+
+        el.innerHTML = `
+          <div class="eng-plate">
+            <div class="eng-plate-head">
+              <span class="eng-plate-title">FIG 01 — SIMULATOR POP-UP 3D GERBANG PISAH BATAS &amp; TUAS AJE #1</span>
+              <span>PERIODE: 31 DES 2025</span>
+            </div>
+
+            ${renderPopupViewToolbar()}
+
+            <div class="popup-viewport">
+              <div class="popup-scene-3d${getSceneViewClass()}">
+                <div class="cutoff-floor">
+                  <div class="cutoff-zone">
+                    <div class="cutoff-zone-title">Buku Penjualan 2025 (Per 31 Des 2025)</div>
+                    <p style="font-size: 0.78rem; margin: 0 0 var(--space-xs); color: var(--on-surface-variant);">
+                      Klik blok faktur bermasalah di bawah untuk membalik (reversal) ke periode 2026:
+                    </p>
+                    <button type="button" class="invoice-crate${f1Corrected ? ` is-corrected` : ``}" onclick="toggleCutoffItem('f1')">
+                      <div class="crate-id">FK-2026-0001 • Surat Jalan SJ-11502</div>
+                      <div class="crate-meta">${f1Corrected ? `Status: Dikoreksi via AJE #1a (Masuk Jan 2026)` : `Terkirim: 2 Januari 2026 — Tercatat di 2025!`}</div>
+                      <div class="crate-amount">${f1Corrected ? `- Rp 115.000.000 (Direversal)` : `+ Rp 115.000.000 (Overstatement)`}</div>
+                    </button>
+                    <button type="button" class="invoice-crate${f2Corrected ? ` is-corrected` : ``}" onclick="toggleCutoffItem('f2')">
+                      <div class="crate-id">FK-2026-0004 • Surat Jalan SJ-11505</div>
+                      <div class="crate-meta">${f2Corrected ? `Status: Dikoreksi via AJE #1b (Masuk Jan 2026)` : `Terkirim: 3 Januari 2026 — Tercatat di 2025!`}</div>
+                      <div class="crate-amount">${f2Corrected ? `- Rp 48.000.000 (Direversal)` : `+ Rp 48.000.000 (Overstatement)`}</div>
+                    </button>
+                  </div>
+
+                  <div class="cutoff-gate-wall" aria-hidden="true">BATAS 31 DES 2025</div>
+
+                  <div class="cutoff-zone">
+                    <div class="cutoff-zone-title">Periode Sebenarnya (Januari 2026)</div>
+                    <div style="font-size: 0.8rem; color: var(--on-surface); padding: var(--space-xs); border: var(--hairline); background: var(--background);">
+                      <strong>Barang Dikirim 2–3 Jan 2026</strong>
+                      <p style="margin: 4px 0 0; color: var(--on-surface-variant);">
+                        ${bothDone ? `Seluruh pengiriman awal Januari (Rp 163 Jt) telah dikeluarkan dari pendapatan 2025 dan diakui di 2026.` : `Menunggu penarikan Tuas AJE #1 untuk memindahkan Rp ${formatRupiah(totals.remainingOverstatement).replace(`Rp `, ``)} keluar dari buku 2025.`}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+              <button type="button" class="btn-primary" onclick="applyAllAje(${!bothDone})">
+                ${bothDone ? `Kembalikan ke Saldo Unaudited` : `Tarik Tuas Kalibrasi AJE #1 (-Rp 163.000.000)`}
+              </button>
+            </div>
+
+            <div class="figure-grid">
+              <div class="figure-card">
+                <div class="figure-label">Penjualan Unaudited</div>
+                <div class="figure-value">Rp 14,500 M</div>
+                <div class="figure-delta">Rp 14.500.000.000</div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">Sisa Overstatement</div>
+                <div class="figure-value">${formatRupiah(totals.remainingOverstatement)}</div>
+                <div class="figure-delta ${totals.remainingOverstatement > 0 ? `is-error` : `is-positive`}">
+                  ${totals.remainingOverstatement > 0 ? `Salah saji material belum dikoreksi` : `Nihil (0 salah saji cutoff)`}
+                </div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">Penjualan Disesuaikan</div>
+                <div class="figure-value">${formatRupiah(totals.adjustedSales)}</div>
+                <div class="figure-delta ${bothDone ? `is-positive` : ``}">
+                  ${bothDone ? `Wajar per 31 Des 2025` : `Menunggu AJE #1`}
+                </div>
+              </div>
+            </div>
+
+            <table class="ledger-table" aria-label="Usulan Jurnal Penyesuaian AJE 1">
+              <thead>
+                <tr>
+                  <th>No. AJE</th>
+                  <th>Akun &amp; Keterangan Koreksi</th>
+                  <th class="num">Debit (Rp)</th>
+                  <th class="num">Kredit (Rp)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AJE #1a</td>
+                  <td>Penjualan (Sales Revenue) / Piutang Usaha<br><span style="color: var(--on-surface-variant); font-size: 0.78rem;">Reversal FK-2026-0001 (SJ-11502 dikirim 2 Jan 2026)</span></td>
+                  <td class="num">${f1Corrected ? `115.000.000` : `(115.000.000)`}</td>
+                  <td class="num">${f1Corrected ? `115.000.000` : `(115.000.000)`}</td>
+                </tr>
+                <tr>
+                  <td>AJE #1b</td>
+                  <td>Penjualan (Sales Revenue) / Piutang Usaha<br><span style="color: var(--on-surface-variant); font-size: 0.78rem;">Reversal FK-2026-0004 (SJ-11505 dikirim 3 Jan 2026)</span></td>
+                  <td class="num">${f2Corrected ? `48.000.000` : `(48.000.000)`}</td>
+                  <td class="num">${f2Corrected ? `48.000.000` : `(48.000.000)`}</td>
+                </tr>
+                <tr class="total-row">
+                  <td colspan="2">Total Penyesuaian Teraplikasi (AJE #1)</td>
+                  <td class="num">${formatRupiah(totals.reversed)}</td>
+                  <td class="num">${formatRupiah(totals.reversed)}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="eng-plate-foot">
+              <span>INTERAKSI: KLIK FAKTUR ATAU TARIK TUAS AJE #1</span>
+              <span class="telemetry-readout">SALDO AKHIR: ${formatRupiah(totals.adjustedSales)}</span>
+            </div>
+          </div>
+        `;
+      } else if (ch === 2) {
+        const activeStation = STATIONS_CH2.find(function(s) { return s.id === appState.selectedStationCh2; }) || STATIONS_CH2[0];
+        const explodedCls = appState.explodedCh2 ? ` is-exploded` : ``;
+        const isHl = function(key) { return activeStation.accounts.indexOf(key) !== -1 ? ` is-highlighted` : ``; };
+
+        el.innerHTML = `
+          <div class="eng-plate">
+            <div class="eng-plate-head">
+              <span class="eng-plate-title">FIG 02 — DEKOMPOSISI 3D: 5 TRANSAKSI &amp; 8 FUNGSI BISNIS</span>
+              <span>ARENS TABEL 14-1</span>
+            </div>
+
+            ${renderPopupViewToolbar()}
+
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <span class="figure-label">Klik Lapisan Kelompok Transaksi:</span>
+              <button type="button" class="btn-secondary" style="min-height: 38px;" onclick="toggleExplodedCh2()">
+                ${appState.explodedCh2 ? `Rapatkan Lapisan 3D` : `Urai Lapisan 3D (Exploded View)`}
+              </button>
+            </div>
+
+            <div class="popup-viewport" style="min-height: 230px;">
+              <div class="popup-scene-3d${getSceneViewClass()}">
+                <div class="exploded-stack${explodedCls}">
+                  ${GROUPS_CH2.map(function(g) {
+                    const sel = g.id === appState.selectedGroupCh2 ? ` is-selected` : ``;
+                    return `
+                      <button type="button" class="layer-slice${sel}" onclick="selectGroupCh2(${g.id})">
+                        <strong style="font-size: 0.85rem;">${g.label}</strong>
+                        <span style="font-family: var(--font-label); font-size: 0.72rem;">${g.sum}</span>
+                      </button>
+                    `;
+                  }).join(``)}
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-md);">
+              <div class="figure-label">Inspeksi 8 Stasiun Fungsi Bisnis (Klik untuk sorot T-Account):</div>
+              <div class="stations-grid">
+                ${STATIONS_CH2.map(function(st) {
+                  const act = st.id === activeStation.id ? ` is-active` : ``;
+                  return `<button type="button" class="station-btn${act}" onclick="selectStationCh2(${st.id})">${st.name}</button>`;
+                }).join(``)}
+              </div>
+            </div>
+
+            <div class="auditor-note" style="margin-top: var(--space-sm);">
+              <div class="auditor-note-title">${activeStation.name}</div>
+              <div><strong>Dokumen &amp; Catatan:</strong> ${activeStation.doc}</div>
+              <div style="margin-top: 2px;">${activeStation.desc}</div>
+            </div>
+
+            <div class="figure-label" style="margin-top: var(--space-sm);">Peta Aliran T-Account Terdampak (Gambar 14-1):</div>
+            <div class="t-account-grid">
+              <div class="t-account${isHl(`Sales`)}">
+                <div class="t-account-head">Penjualan (Sales)</div>
+                <div class="t-account-sides">
+                  <div class="t-debit">AJE #1: -163 Jt</div>
+                  <div class="t-credit">Kredit: &gt;92%<br>Tunai: &lt;8%</div>
+                </div>
+              </div>
+              <div class="t-account${isHl(`AR`)}">
+                <div class="t-account-head">Piutang Usaha (AR)</div>
+                <div class="t-account-sides">
+                  <div class="t-debit">Penjualan Kredit</div>
+                  <div class="t-credit">Kas Masuk<br>Retur &amp; Write-off</div>
+                </div>
+              </div>
+              <div class="t-account${isHl(`Cash`)}${isHl(`Discount`)}">
+                <div class="t-account-head">Kas di Bank &amp; Potongan</div>
+                <div class="t-account-sides">
+                  <div class="t-debit">Setoran Kas<br>Potongan Tunai</div>
+                  <div class="t-credit">Proof of Cash 100%</div>
+                </div>
+              </div>
+              <div class="t-account${isHl(`Allowance`)}${isHl(`BadDebt`)}${isHl(`Returns`)}">
+                <div class="t-account-head">Retur &amp; Penyisihan Piutang</div>
+                <div class="t-account-sides">
+                  <div class="t-debit">Retur Penjualan<br>Write-off Aktual</div>
+                  <div class="t-credit">Beban Piutang Ragu-ragu</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="eng-plate-foot">
+              <span>INTERAKSI: URAI LAPISAN 3D &amp; PILIH STASIUN</span>
+              <span class="telemetry-readout">STASIUN AKTIF: #${activeStation.id}/8</span>
+            </div>
+          </div>
+        `;
+      } else if (ch === 3) {
+        const d1On = appState.controlsCh3.d1Active;
+        const d2On = appState.controlsCh3.d2Active;
+        const medCount = (d1On ? 1 : 0) + (d2On ? 1 : 0);
+        const needleDeg = medCount === 2 ? 0 : (medCount === 1 ? -28 : -58);
+        const overallLabel = medCount > 0 ? `MEDIUM (${medCount} Defisiensi Aktif)` : `LOW (Seluruh Katup Tertutup)`;
+
+        // Build SVG posts & valves for 7 objectives
+        const postsSvg = MATRIX_CH3.map(function(row, i) {
+          const x = 58 + i * 74;
+          const isAlert = (row.defKey === `d1` && d1On) || (row.defKey === `d2` && d2On);
+          const valveCls = isAlert ? `svg-leak-active` : `svg-valve-ok`;
+          const ringY = isAlert ? 78 : 112;
+          return `
+            <g>
+              <rect x="${x}" y="58" width="14" height="106" class="svg-post"/>
+              <rect x="${x - 8}" y="${ringY}" width="30" height="16" rx="2" class="${valveCls}"/>
+              <text x="${x + 7}" y="178" text-anchor="middle" class="svg-text-mono">O${i + 1}</text>
+              ${isAlert ? `<circle cx="${x + 7}" cy="50" r="6" class="svg-leak-active"/><text x="${x + 7}" y="40" text-anchor="middle" class="svg-text-mono">${row.defKey.toUpperCase()}</text>` : ``}
+            </g>
+          `;
+        }).join(``);
+
+        el.innerHTML = `
+          <div class="eng-plate">
+            <div class="eng-plate-head">
+              <span class="eng-plate-title">FIG 03 — CONTROL MATRIX VALVE RIG (C1–C10 vs D1 &amp; D2)</span>
+              <span>7 TUJUAN AUDIT</span>
+            </div>
+
+            <div class="switch-row">
+              <button type="button" class="toggle-chip ${d1On ? `is-alert` : `is-sealed`}" onclick="toggleDeficiency('d1')">
+                D1 (Duplikasi Faktur): ${d1On ? `BOCOR / AKTIF` : `TERATASI (Cek Ganda)`}
+              </button>
+              <button type="button" class="toggle-chip ${d2On ? `is-alert` : `is-sealed`}" onclick="toggleDeficiency('d2')">
+                D2 (Cutoff Akhir Tahun): ${d2On ? `BOCOR / AKTIF` : `TERKUNCI (ERP Shipped)`}
+              </button>
+            </div>
+
+            <div class="popup-viewport" style="min-height: 210px; padding: var(--space-sm);">
+              <svg viewBox="0 0 680 205" class="rig-svg" role="img" aria-label="Mesin Uji Katup Matriks Pengendalian PT NJD">
+                <!-- Isometric Baseplate -->
+                <polygon points="24,162 560,162 586,184 50,184" class="svg-base"/>
+                <polygon points="50,184 586,184 586,196 50,196" class="svg-base-side"/>
+                <!-- 7 Vertical Guide Posts & Control Valves -->
+                ${postsSvg}
+                <!-- Control Risk Analog Dial Gauge -->
+                <g transform="translate(612, 108)">
+                  <circle cx="0" cy="0" r="46" class="svg-dial-face"/>
+                  <path d="M -32 10 A 34 34 0 0 1 -10 -32" fill="none" stroke="var(--positive)" stroke-width="6"/>
+                  <path d="M -8 -33 A 34 34 0 0 1 12 -32" fill="none" stroke="var(--warning)" stroke-width="6"/>
+                  <path d="M 14 -30 A 34 34 0 0 1 32 10" fill="none" stroke="var(--error)" stroke-width="6"/>
+                  <line x1="0" y1="4" x2="0" y2="-28" class="svg-needle" style="transform: rotate(${needleDeg}deg); transform-origin: 0px 4px;"/>
+                  <circle cx="0" cy="4" r="4" class="svg-post"/>
+                  <text x="0" y="28" text-anchor="middle" class="svg-text-mono">CR DIAL</text>
+                </g>
+              </svg>
+            </div>
+
+            <table class="ledger-table" aria-label="Matriks Risiko Pengendalian PT NJD">
+              <thead>
+                <tr>
+                  <th>Tujuan Audit (Arens Bab 14)</th>
+                  <th>Pengendalian Kunci (C) &amp; Defisiensi (D)</th>
+                  <th class="num">Risiko</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${MATRIX_CH3.map(function(row, idx) {
+                  const isAlert = (row.defKey === `d1` && d1On) || (row.defKey === `d2` && d2On);
+                  const riskText = isAlert ? row.baseRisk : row.fixedRisk;
+                  const pillCls = riskText === `Medium` ? `risk-med` : `risk-low`;
+                  return `
+                    <tr>
+                      <td><strong>O${idx + 1}.</strong> ${row.obj}</td>
+                      <td>
+                        <div>${row.controls}</div>
+                        <div style="font-size: 0.76rem; color: ${isAlert ? `var(--error)` : `var(--positive)`};">
+                          ${isAlert ? row.defLabel : (row.defKey ? `Defisiensi ditutup oleh simulasi perbaikan ERP` : row.defLabel)}
+                        </div>
+                      </td>
+                      <td class="num"><span class="risk-pill ${pillCls}">${riskText}</span></td>
+                    </tr>
+                  `;
+                }).join(``)}
+              </tbody>
+            </table>
+
+            <div class="eng-plate-foot">
+              <span>KLIK SAKELAR D1/D2 UNTUK SIMULASI REMEDIASI ERP</span>
+              <span class="telemetry-readout">STATUS CR: ${overallLabel}</span>
+            </div>
+          </div>
+        `;
+      } else if (ch === 4) {
+        const lab = LAB_MODES_CH4[appState.labModeCh4] || LAB_MODES_CH4.vouching;
+        const step = appState.labStepCh4;
+
+        el.innerHTML = `
+          <div class="eng-plate">
+            <div class="eng-plate-head">
+              <span class="eng-plate-title">FIG 04 — KERETA UJI SAMPEL &amp; PEMBUKTIAN KAS</span>
+              <span>SAMPEL: 65 UTAMA + 30 CUTOFF</span>
+            </div>
+
+            <div class="switch-row">
+              <button type="button" class="btn-mini${appState.labModeCh4 === `vouching` ? ` is-active` : ``}" onclick="setLabMode('vouching')">Vouching (Occurrence)</button>
+              <button type="button" class="btn-mini${appState.labModeCh4 === `tracing` ? ` is-active` : ``}" onclick="setLabMode('tracing')">Tracing &amp; Cutoff (Completeness)</button>
+              <button type="button" class="btn-mini${appState.labModeCh4 === `cash` ? ` is-active` : ``}" onclick="setLabMode('cash')">Proof of Cash (Anti-Lapping)</button>
+            </div>
+
+            <div class="track-rail">
+              <div style="font-weight: 600; font-size: 0.9rem; color: var(--primary);">${lab.title}</div>
+              <div style="font-size: 0.78rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">${lab.purpose}</div>
+
+              <div class="carriage-nodes">
+                ${lab.steps.map(function(stLabel, i) {
+                  const visited = i <= step ? ` is-visited` : ``;
+                  return `<div class="carriage-node${visited}">${stLabel}</div>`;
+                }).join(``)}
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+                <button type="button" class="btn-primary" onclick="advanceLabCarriage()">
+                  ${step < 3 ? `Gerakkan Kereta Uji ke Tahap ${step + 2}` : `Ulangi Lintasan Pengujian`}
+                </button>
+                <span class="figure-label">Progres Lintasan: ${step + 1} / 4 Stasiun</span>
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-md);">
+              <div class="figure-label" style="margin-bottom: var(--space-xs);">Log Temuan Kertas Kerja Pemeriksaan (PT NJD):</div>
+              ${lab.findings.map(function(f) {
+                const cls = f.type === `exception` ? ` is-exception` : ` is-clean`;
+                return `
+                  <div class="finding-item${cls}">
+                    <strong style="font-family: var(--font-label);">${f.code}:</strong> ${f.text}
+                  </div>
+                `;
+              }).join(``)}
+            </div>
+
+            <div class="eng-plate-foot">
+              <span>JALANKAN KERETA UJI UNTUK MENELUSURI BUKTI AUDIT</span>
+              <span class="telemetry-readout">MODE: ${appState.labModeCh4.toUpperCase()}</span>
+            </div>
+          </div>
+        `;
+      } else {
+        const arm = calcArmMetrics();
+        const pistonWidth = Math.round(((arm.confirmSamples - 30) / 55) * 100);
+        const totalQuestions = CHALLENGE_QUESTIONS.length;
+        let answeredCount = 0;
+        let correctCount = 0;
+        CHALLENGE_QUESTIONS.forEach(function(q) {
+          if (appState.challengeAnswers[q.id] !== undefined) answeredCount++;
+          if (appState.challengeAnswers[q.id] === q.correct) correctCount++;
+        });
+        const scorePct = Math.round((correctCount / totalQuestions) * 100);
+        const stars = Math.max(1, Math.round((scorePct / 100) * 5));
+
+        el.innerHTML = `
+          <div class="eng-plate">
+            <div class="eng-plate-head">
+              <span class="eng-plate-title">FIG 05 — SIMULATOR ARM &amp; AKTUATOR TAHAP III</span>
+              <span>PDR = AAR / (IR &times; CR)</span>
+            </div>
+
+            <div class="switch-row">
+              <button type="button" class="btn-mini" onclick="applyArmPreset('njd')">Preset Kondisi PT NJD (CR 60%)</button>
+              <button type="button" class="btn-mini" onclick="applyArmPreset('erp')">Preset Terkendali ERP (CR 25%)</button>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-row">
+                <div class="slider-label-block">
+                  <label for="slider-aar">Acceptable Audit Risk — AAR (%)</label>
+                  <input type="range" id="slider-aar" min="1" max="10" step="1" value="${arm.aarPct}" oninput="syncArmFromSlider('aar', this.value)">
+                </div>
+                <div>
+                  <label for="input-aar" class="figure-label">AAR (%)</label>
+                  <input type="number" id="input-aar" class="num-input" min="1" max="10" value="${arm.aarPct}" oninput="syncArmFromNumber('aar', this.value)">
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label-block">
+                  <label for="slider-ir">Inherent Risk — IR (%)</label>
+                  <input type="range" id="slider-ir" min="20" max="100" step="5" value="${arm.irPct}" oninput="syncArmFromSlider('ir', this.value)">
+                </div>
+                <div>
+                  <label for="input-ir" class="figure-label">IR (%)</label>
+                  <input type="number" id="input-ir" class="num-input" min="20" max="100" value="${arm.irPct}" oninput="syncArmFromNumber('ir', this.value)">
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label-block">
+                  <label for="slider-cr">Control Risk — CR (%)</label>
+                  <input type="range" id="slider-cr" min="20" max="100" step="5" value="${arm.crPct}" oninput="syncArmFromSlider('cr', this.value)">
+                </div>
+                <div>
+                  <label for="input-cr" class="figure-label">CR (%)</label>
+                  <input type="number" id="input-cr" class="num-input" min="20" max="100" value="${arm.crPct}" oninput="syncArmFromNumber('cr', this.value)">
+                </div>
+              </div>
+            </div>
+
+            <div class="arm-visual-stage">
+              <div class="fluid-column-box">
+                <div class="figure-label" style="text-align: center; margin-bottom: var(--space-xs);">Reservoir Bukti Audit</div>
+                <div class="fluid-meter-track">
+                  <div id="arm-fluid-fill" class="fluid-meter-fill ${arm.tierClass}" style="height: ${arm.evidenceIndex}%;"></div>
+                </div>
+                <div id="arm-evidence-tier" style="text-align: center; margin-top: var(--space-xs); font-size: 0.78rem; font-weight: 600;">${arm.evidenceTier}</div>
+              </div>
+
+              <div class="figure-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="figure-label">Planned Detection Risk (PDR)</div>
+                  <div id="arm-pdr-value" class="figure-value" style="font-size: 1.85rem;">${arm.pdrPct.toFixed(1)}%</div>
+                  <div id="arm-pdr-formula" class="figure-delta">PDR = ${arm.aarPct}% / (${arm.irPct}% &times; ${arm.crPct}%)</div>
+                </div>
+                <div style="margin-top: var(--space-sm);">
+                  <div class="figure-label">Aktuator Konfirmasi Positif Tahap III: <strong id="arm-confirm-samples">${arm.confirmSamples} Sampel</strong></div>
+                  <div class="actuator-track">
+                    <div id="arm-actuator-piston" class="actuator-piston" style="width: ${Math.min(100, Math.max(15, pistonWidth))}%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="challenge-card">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+                <strong style="font-family: var(--font-headline); font-size: 1.1rem;">Tantangan Pertimbangan Profesional (5 Kasus PT NJD)</strong>
+                <span class="predict-badge">${appState.challengeSubmitted ? `Skor: ${scorePct}/100 (${`★`.repeat(stars)}${`☆`.repeat(5 - stars)})` : `Terjawab: ${answeredCount}/${totalQuestions}`}</span>
+              </div>
+
+              ${CHALLENGE_QUESTIONS.map(function(q) {
+                const chosen = appState.challengeAnswers[q.id];
+                return `
+                  <div class="quiz-item">
+                    <div style="font-weight: 600; font-size: 0.86rem;">${q.prompt}</div>
+                    <div class="quiz-choices">
+                      ${q.choices.map(function(c, idx) {
+                        let cls = ``;
+                        if (appState.challengeSubmitted) {
+                          if (idx === q.correct) cls = ` is-right`;
+                          else if (chosen === idx) cls = ` is-wrong`;
+                        } else if (chosen === idx) {
+                          cls = ` is-chosen`;
+                        }
+                        return `<button type="button" class="quiz-choice-btn${cls}" onclick="chooseChallengeAnswer('${q.id}', ${idx})">${c}</button>`;
+                      }).join(``)}
+                    </div>
+                    ${appState.challengeSubmitted ? `<div class="quiz-feedback"><strong>Pembahasan:</strong> ${q.rationale}</div>` : ``}
+                  </div>
+                `;
+              }).join(``)}
+
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+                <button type="button" class="btn-primary" ${answeredCount < totalQuestions ? `disabled` : ``} onclick="submitChallenge()">
+                  Periksa Skor &amp; Pembahasan
+                </button>
+                ${appState.challengeSubmitted ? `<button type="button" class="btn-secondary" onclick="retryChallenge()">Ulangi Evaluasi</button>` : ``}
+              </div>
+            </div>
+
+            <div class="eng-plate-foot">
+              <span>GESER SLIDER ARM &amp; SELESAIKAN 5 TANTANGAN</span>
+              <span id="arm-footer-telemetry" class="telemetry-readout">PDR: ${arm.pdrPct.toFixed(1)}% • KONFIRMASI: ${arm.confirmSamples} SAMPEL</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderAll() {
+      renderChrome();
+      renderLeftPage();
+      renderRightPage();
+    }
+
+    /* =========================================================================
+       6. HOISTED EVENT HANDLERS (SAFE FOR INLINE ONCLICK / ONINPUT)
+       ========================================================================= */
+    function triggerTurnAnimation() {
+      const spread = document.getElementById(`book-spread`);
+      if (!spread) return;
+      spread.classList.add(`is-turning`);
+      window.setTimeout(function() {
+        spread.classList.remove(`is-turning`);
+      }, 220);
+    }
+
+    function goToChapter(chId) {
+      if (chId < 1 || chId > 5 || chId === appState.currentChapter) return;
+      appState.currentChapter = chId;
+      playPaperFlipSound();
+      triggerTurnAnimation();
+      renderAll();
+      saveAppState();
+      showToast(`Membuka Bab 0${chId}: ${CHAPTER_META[chId - 1].short}`);
+    }
+
+    function stepChapter(delta) {
+      const target = appState.currentChapter + delta;
+      if (target >= 1 && target <= 5) {
+        goToChapter(target);
+      }
+    }
+
+    function toggleTeacherMode() {
+      appState.teacherMode = !appState.teacherMode;
+      playMechanicalClick(360);
+      renderChrome();
+      saveAppState();
+      showToast(appState.teacherMode ? `Mode Guru diaktifkan untuk tampilan proyektor.` : `Mode Buku Dua Halaman dipulihkan.`);
+    }
+
+    function toggleAudio() {
+      appState.audioEnabled = !appState.audioEnabled;
+      if (appState.audioEnabled) playMechanicalClick(520);
+      renderChrome();
+      saveAppState();
+    }
+
+    function toggleTheme() {
+      appState.darkMode = !appState.darkMode;
+      playMechanicalClick(400);
+      renderChrome();
+      saveAppState();
+    }
+
+    function setPopupView(viewId) {
+      appState.popupView = viewId;
+      playMechanicalClick(480);
+      renderRightPage();
+      saveAppState();
+    }
+
+    function selectPrediction(chId, optionIdx) {
+      appState.predictions[chId] = optionIdx;
+      playMechanicalClick(440);
+      renderLeftPage();
+      saveAppState();
+    }
+
+    function revealFlap(chId) {
+      if (appState.predictions[chId] === undefined) return;
+      appState.revealedFlaps[chId] = true;
+      playPaperFlipSound();
+      renderChrome();
+      renderLeftPage();
+      saveAppState();
+      showToast(`Penjelasan ilmiah Bab 0${chId} terbuka.`);
+    }
+
+    function toggleCutoffItem(key) {
+      appState.cutoffCorrected[key] = !appState.cutoffCorrected[key];
+      playMechanicalClick(appState.cutoffCorrected[key] ? 560 : 320);
+      renderRightPage();
+      saveAppState();
+    }
+
+    function applyAllAje(apply) {
+      appState.cutoffCorrected.f1 = apply;
+      appState.cutoffCorrected.f2 = apply;
+      playMechanicalClick(apply ? 620 : 300);
+      renderRightPage();
+      saveAppState();
+      showToast(apply ? `AJE #1 diterapkan: Penjualan disesuaikan menjadi Rp 14.337.000.000.` : `Saldo dikembalikan ke kondisi unaudited.`);
+    }
+
+    function selectGroupCh2(groupId) {
+      appState.selectedGroupCh2 = groupId;
+      const match = STATIONS_CH2.find(function(s) { return s.group === groupId; });
+      if (match) appState.selectedStationCh2 = match.id;
+      playMechanicalClick(460);
+      renderRightPage();
+      saveAppState();
+    }
+
+    function selectStationCh2(stationId) {
+      appState.selectedStationCh2 = stationId;
+      const st = STATIONS_CH2.find(function(s) { return s.id === stationId; });
+      if (st) appState.selectedGroupCh2 = st.group;
+      playMechanicalClick(500);
+      renderRightPage();
+      saveAppState();
+    }
+
+    function toggleExplodedCh2() {
+      appState.explodedCh2 = !appState.explodedCh2;
+      playPaperFlipSound();
+      renderRightPage();
+      saveAppState();
+    }
+
+    function toggleDeficiency(key) {
+      if (key === `d1`) appState.controlsCh3.d1Active = !appState.controlsCh3.d1Active;
+      if (key === `d2`) appState.controlsCh3.d2Active = !appState.controlsCh3.d2Active;
+      playMechanicalClick(420);
+      renderRightPage();
+      saveAppState();
+    }
+
+    function setLabMode(mode) {
+      appState.labModeCh4 = mode;
+      appState.labStepCh4 = 0;
+      playMechanicalClick(460);
+      renderRightPage();
+      saveAppState();
+    }
+
+    function advanceLabCarriage() {
+      appState.labStepCh4 = (appState.labStepCh4 + 1) % 4;
+      playMechanicalClick(540);
+      renderRightPage();
+      saveAppState();
+    }
+
+    function syncArmFromSlider(field, val) {
+      appState.arm[field] = Number(val);
+      const numEl = document.getElementById(`input-` + field);
+      if (numEl) numEl.value = val;
+      updateArmDomOnly();
+      saveAppState();
+    }
+
+    function syncArmFromNumber(field, val) {
+      const parsed = Number(val);
+      if (Number.isNaN(parsed)) return;
+      appState.arm[field] = parsed;
+      const sliderEl = document.getElementById(`slider-` + field);
+      if (sliderEl) sliderEl.value = parsed;
+      updateArmDomOnly();
+      saveAppState();
+    }
+
+    function updateArmDomOnly() {
+      const arm = calcArmMetrics();
+      const pistonWidth = Math.round(((arm.confirmSamples - 30) / 55) * 100);
+      const fillEl = document.getElementById(`arm-fluid-fill`);
+      if (fillEl) {
+        fillEl.className = `fluid-meter-fill ` + arm.tierClass;
+        fillEl.style.height = arm.evidenceIndex + `%`;
+      }
+      const tierEl = document.getElementById(`arm-evidence-tier`);
+      if (tierEl) tierEl.textContent = arm.evidenceTier;
+
+      const pdrValEl = document.getElementById(`arm-pdr-value`);
+      if (pdrValEl) pdrValEl.textContent = arm.pdrPct.toFixed(1) + `%`;
+
+      const pdrFormulaEl = document.getElementById(`arm-pdr-formula`);
+      if (pdrFormulaEl) pdrFormulaEl.textContent = `PDR = ` + arm.aarPct + `% / (` + arm.irPct + `% × ` + arm.crPct + `%)`;
+
+      const confirmEl = document.getElementById(`arm-confirm-samples`);
+      if (confirmEl) confirmEl.textContent = arm.confirmSamples + ` Sampel`;
+
+      const pistonEl = document.getElementById(`arm-actuator-piston`);
+      if (pistonEl) pistonEl.style.width = Math.min(100, Math.max(15, pistonWidth)) + `%`;
+
+      const footEl = document.getElementById(`arm-footer-telemetry`);
+      if (footEl) footEl.textContent = `PDR: ` + arm.pdrPct.toFixed(1) + `% • KONFIRMASI: ` + arm.confirmSamples + ` SAMPEL`;
+    }
+
+    function applyArmPreset(preset) {
+      if (preset === `njd`) {
+        appState.arm = { aar: 5, ir: 50, cr: 60 };
+      } else {
+        appState.arm = { aar: 5, ir: 50, cr: 25 };
+      }
+      playMechanicalClick(480);
+      renderRightPage();
+      saveAppState();
+    }
+
+    function chooseChallengeAnswer(qId, idx) {
+      if (appState.challengeSubmitted) return;
+      appState.challengeAnswers[qId] = idx;
+      playMechanicalClick(450);
+      renderRightPage();
+      saveAppState();
+    }
+
+    function submitChallenge() {
+      appState.challengeSubmitted = true;
+      playPaperFlipSound();
+      renderRightPage();
+      saveAppState();
+      showToast(`Evaluasi tantangan profesional selesai dinilai.`);
+    }
+
+    function retryChallenge() {
+      appState.challengeAnswers = {};
+      appState.challengeSubmitted = false;
+      playMechanicalClick(380);
+      renderRightPage();
+      saveAppState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk Reset`;
+        window.setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Progres`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progres`;
+      appState = {
+        currentChapter: 1,
+        teacherMode: false,
+        audioEnabled: true,
+        darkMode: false,
+        popupView: `iso-left`,
+        predictions: {},
+        revealedFlaps: {},
+        cutoffCorrected: { f1: false, f2: false },
+        selectedGroupCh2: 1,
+        selectedStationCh2: 3,
+        explodedCh2: false,
+        controlsCh3: { d1Active: true, d2Active: true },
+        selectedObjCh3: 5,
+        labModeCh4: `vouching`,
+        labStepCh4: 0,
+        arm: { aar: 5, ir: 50, cr: 60 },
+        challengeAnswers: {},
+        challengeSubmitted: false
+      };
+      renderAll();
+      saveAppState();
+      showToast(`Seluruh progres simulasi telah direset ke kondisi awal.`);
+    }
+
+    function exportAuditMemo() {
+      const totals = calcAjeTotals();
+      const arm = calcArmMetrics();
+      const lines = [
+        `RINGKASAN KERTAS KERJA PEMERIKSAAN — PT NUSANTARA JAYA DISTRINDO`,
+        `Periode Berakhir: 31 Desember 2025 | Rujukan: Arens et al. (2023) Bab 14`,
+        `====================================================================`,
+        `1. Penjualan Unaudited        : ${formatRupiah(totals.unaudited)}`,
+        `2. Penyesuaian Cutoff (AJE #1): -${formatRupiah(totals.reversed)}`,
+        `3. Penjualan Disesuaikan      : ${formatRupiah(totals.adjustedSales)}`,
+        `4. Status Defisiensi D1/D2    : D1=${appState.controlsCh3.d1Active ? `Aktif` : `Tutup`}, D2=${appState.controlsCh3.d2Active ? `Aktif` : `Tutup`}`,
+        `5. Simulasi ARM               : AAR=${arm.aarPct}%, IR=${arm.irPct}%, CR=${arm.crPct}% -> PDR=${arm.pdrPct.toFixed(1)}%`,
+        `6. Sampel Konfirmasi Tahap III: ${arm.confirmSamples} Konfirmasi Positif Piutang Usaha`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `KKP_Siklus_Penjualan_PT_NJD_2025.txt`
+        });
+        showToast(`Ringkasan Kertas Kerja PT NJD berhasil diunduh.`);
+      } else {
+        showToast(`Ringkasan KKP siap (AJE #1: ${formatRupiah(totals.reversed)}, PDR: ${arm.pdrPct.toFixed(1)}%).`);
+      }
+    }
+
+    /* Keyboard Arrow & Touch Swipe Navigation */
+    document.addEventListener(`keydown`, function(ev) {
+      const tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : ``;
+      if (tag === `input` || tag === `textarea` || tag === `select`) return;
+      if (ev.key === `ArrowRight`) stepChapter(1);
+      if (ev.key === `ArrowLeft`) stepChapter(-1);
+    });
+
+    let touchStartX = null;
+    const bookStage = document.getElementById(`book-stage`);
+    if (bookStage) {
+      bookStage.addEventListener(`touchstart`, function(ev) {
+        if (ev.touches && ev.touches.length === 1) {
+          touchStartX = ev.touches[0].clientX;
+        }
+      }, { passive: true });
+      bookStage.addEventListener(`touchend`, function(ev) {
+        if (touchStartX === null || !ev.changedTouches || !ev.changedTouches.length) return;
+        const dx = ev.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 65) {
+          if (dx < 0) stepChapter(1);
+          else stepChapter(-1);
+        }
+      }, { passive: true });
+    }
+
+    /* =========================================================================
+       7. INITIALIZATION
+       ========================================================================= */
+    async function initLivingBook() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      }
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initLivingBook();
+  </script>
+</body>
+</html>
